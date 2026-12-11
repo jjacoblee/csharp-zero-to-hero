@@ -1,0 +1,101 @@
+<Solution>
+  <Folder Name="/capstone/">
+    <Project Path="capstone/src/TaskTracker.Api/TaskTracker.Api.csproj" />
+    <Project Path="capstone/tests/TaskTracker.Api.Tests/TaskTracker.Api.Tests.csproj" />
+  </Folder>
+  <Folder Name="/capstone/src/" />
+  <Folder Name="/modules/" />
+  <Folder Name="/modules/01-syntax-refresh/">
+    <Project Path="modules/01-syntax-refresh/M01.SyntaxRefresh.csproj" />
+  </Folder>
+  <Folder Name="/modules/02-types-records-nullability/">
+    <Project Path="modules/02-types-records-nullability/M02.Types.csproj" />
+  </Folder>
+  <Folder Name="/modules/03-linq/">
+    <Project Path="modules/03-linq/M03.Linq.csproj" />
+  </Folder>
+  <Folder Name="/modules/04-async-await/">
+    <Project Path="modules/04-async-await/M04.Async.csproj" />
+  </Folder>
+  <Folder Name="/modules/05-generics-delegates/">
+    <Project Path="modules/05-generics-delegates/M05.Generics.csproj" />
+  </Folder>
+  <Folder Name="/modules/06-exceptions-disposal/">
+    <Project Path="modules/06-exceptions-disposal/M06.Errors.csproj" />
+  </Folder>
+  <Folder Name="/modules/07-dependency-injection/">
+    <Project Path="modules/07-dependency-injection/M07.DependencyInjection.csproj" />
+  </Folder>
+  <Folder Name="/modules/08-configuration-options/">
+    <Project Path="modules/08-configuration-options/M08.Configuration.csproj" />
+  </Folder>
+  <Folder Name="/modules/09-minimal-apis-middleware/">
+    <Project Path="modules/09-minimal-apis-middleware/M09.MinimalApis.csproj" />
+  </Folder>
+  <Folder Name="/modules/10-efcore/">
+    <Project Path="modules/10-efcore/M10.EfCore.csproj" />
+  </Folder>
+  <Folder Name="/modules/11-testing/">
+    <Project Path="modules/11-testing/M11.Testing.csproj" />
+  </Folder>
+  <Folder Name="/modules/12-logging-observability/">
+    <Project Path="modules/12-logging-observability/M12.Observability.csproj" />
+  </Folder>
+  <Folder Name="/modules/13-http-resilience/">
+    <Project Path="modules/13-http-resilience/M13.HttpResilience.csproj" />
+  </Folder>
+  <Folder Name="/modules/14-background-services/">
+    <Project Path="modules/14-background-services/M14.BackgroundServices.csproj" />
+  </Folder>
+  <Folder Name="/modules/15-performance/">
+    <Project Path="modules/15-performance/M15.Performance.csproj" />
+  </Folder>
+  <Folder Name="/modules/15-performance/Benchmarks/">
+    <Project Path="modules/15-performance/Benchmarks/M15.Performance.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/modules/16-concurrency-channels/">
+    <Project Path="modules/16-concurrency-channels/M16.Concurrency.csproj" />
+  </Folder>
+  <Folder Name="/modules/17-source-generators/">
+    <Project Path="modules/17-source-generators/M17.SourceGenerators.csproj" />
+  </Folder>
+  <Folder Name="/modules/17-source-generators/Generator/">
+    <Project Path="modules/17-source-generators/Generator/M17.SourceGenerators.Generator.csproj" />
+  </Folder>
+  <Folder Name="/modules/18-architecture/">
+    <Project Path="modules/18-architecture/M18.Architecture.csproj" />
+  </Folder>
+  <Folder Name="/modules/19-security-auth/">
+    <Project Path="modules/19-security-auth/M19.Security.csproj" />
+  </Folder>
+  <Folder Name="/modules/20-deployment-containers/">
+    <Project Path="modules/20-deployment-containers/M20.Deployment.csproj" />
+  </Folder>
+  <Folder Name="/modules/21-sql-server/">
+    <Project Path="modules/21-sql-server/M21.SqlServer.csproj" />
+  </Folder>
+  <Folder Name="/modules/22-dotnet-framework/">
+    <Project Path="modules/22-dotnet-framework/M22.NetFramework.csproj" />
+  </Folder>
+  <Folder Name="/modules/23-apis-webhooks/">
+    <Project Path="modules/23-apis-webhooks/M23.ApisWebhooks.csproj" />
+  </Folder>
+  <Folder Name="/modules/24-resilience-idempotency/">
+    <Project Path="modules/24-resilience-idempotency/M24.Resilience.csproj" />
+  </Folder>
+  <Folder Name="/modules/25-messaging-consistency/">
+    <Project Path="modules/25-messaging-consistency/M25.Messaging.csproj" />
+  </Folder>
+  <Folder Name="/modules/26-state-machines-workflows/">
+    <Project Path="modules/26-state-machines-workflows/M26.Workflows.csproj" />
+  </Folder>
+  <Folder Name="/modules/27-batching-caching-loaders/">
+    <Project Path="modules/27-batching-caching-loaders/M27.Batching.csproj" />
+  </Folder>
+  <Folder Name="/modules/28-realtime-devices/">
+    <Project Path="modules/28-realtime-devices/M28.Devices.csproj" />
+  </Folder>
+  <Folder Name="/modules/29-windows-services-operations/">
+    <Project Path="modules/29-windows-services-operations/M29.Operations.csproj" />
+  </Folder>
+</Solution>

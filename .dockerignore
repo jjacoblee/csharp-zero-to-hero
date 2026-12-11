@@ -1,0 +1,12 @@
+# Keeps the build context small and stops local build output leaking into the image.
+**/bin/
+**/obj/
+**/*.db
+**/*.db-shm
+**/*.db-wal
+.git/
+.github/
+.vs/
+.vscode/
+.idea/
+**/BenchmarkDotNet.Artifacts/

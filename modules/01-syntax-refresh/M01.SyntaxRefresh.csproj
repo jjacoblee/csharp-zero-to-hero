@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Everything interesting is inherited from modules/Directory.Build.props -->
+</Project>

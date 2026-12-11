@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Writes what the generators produce to obj/Debug/net10.0/generated/ so you can read it. -->
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Generator/**" />
+
+    <!-- OutputItemType="Analyzer": the compiler LOADS this project and runs its generators while
+         compiling us. ReferenceOutputAssembly="true" additionally lets the tests `new` the generator
+         classes and drive them by hand. (A normal consumer would set it to false.) -->
+    <ProjectReference Include="Generator/M17.SourceGenerators.Generator.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="true" />
+
+    <!-- The compiler as a library, for running generators inside tests. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+  </ItemGroup>
+</Project>

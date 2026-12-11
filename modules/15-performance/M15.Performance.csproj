@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <!-- The benchmark console app lives in a subfolder and is its own project. -->
+    <Compile Remove="Benchmarks/**" />
+  </ItemGroup>
+</Project>

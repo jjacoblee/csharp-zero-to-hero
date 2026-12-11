@@ -1,0 +1,9 @@
+# Shell scripts and the Makefile must keep LF line endings, also on Windows checkouts.
+*.sh text eol=lf
+Makefile text eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Media: never touch line endings
+*.gif binary
+*.mp4 binary

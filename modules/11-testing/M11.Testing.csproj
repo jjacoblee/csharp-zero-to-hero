@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+    <!-- The system under test for the integration exercise: the capstone API. -->
+    <ProjectReference Include="../../capstone/src/TaskTracker.Api/TaskTracker.Api.csproj" />
+  </ItemGroup>
+</Project>

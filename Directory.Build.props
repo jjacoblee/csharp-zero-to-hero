@@ -1,0 +1,11 @@
+<Project>
+  <!-- Settings shared by EVERY project in the repo. MSBuild finds this file automatically
+       by walking up from each .csproj. Think of it as a root tsconfig.json that others extend. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+</Project>

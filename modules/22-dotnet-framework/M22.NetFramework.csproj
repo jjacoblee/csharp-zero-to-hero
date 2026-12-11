@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- This module is different from all the others on purpose:
+         - it is compiled as C# 7.3, the newest language version .NET Framework officially supports
+         - on Windows it is built and tested TWICE: for .NET Framework 4.8 and for .NET 10
+       On macOS and Linux (and in CI) only the .NET 10 build runs, because .NET Framework is Windows-only. -->
+  <PropertyGroup>
+    <TargetFramework></TargetFramework>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('Windows')) Or '$(CompileForNetFramework)' == 'true'">net48;net10.0</TargetFrameworks>
+    <LangVersion>7.3</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- No global usings in C# 7.3: the tests pick Exercises or Solutions with #if USE_SOLUTIONS. -->
+    <!-- This module blocks on tasks on purpose, to show the deadlock. -->
+    <NoWarn>$(NoWarn);xUnit1031</NoWarn>
+    <DefineConstants Condition="'$(UseSolutions)' == 'true'">$(DefineConstants);USE_SOLUTIONS</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="@(Using)" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <!-- Lets the .NET SDK compile for .NET Framework without Visual Studio's targeting pack. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- ConfigurationManager is built into .NET Framework (System.Configuration.dll); on .NET 10 it is a package. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <Reference Include="System.Configuration" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' != 'net48'">
+    <PackageReference Include="System.Configuration.ConfigurationManager" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,21 @@
+# docker compose -f capstone/docker-compose.yml up --build
+# then: curl http://localhost:8080/health/ready
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: capstone/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      # Section__Key overrides Section:Key from appsettings.json.
+      Logging__LogLevel__Default: Information
+    volumes:
+      - tasks-data:/data
+    restart: unless-stopped
+    # Give in-flight requests and the background scanner time to finish on `docker stop` (SIGTERM).
+    stop_grace_period: 30s
+
+volumes:
+  tasks-data:

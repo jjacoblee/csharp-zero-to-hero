@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>M15.Performance.Benchmarks</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+    <!-- Benchmark the reference implementations straight from source. -->
+    <Compile Include="../Solutions/SpanOps.cs" Link="SpanOps.cs" />
+  </ItemGroup>
+</Project>

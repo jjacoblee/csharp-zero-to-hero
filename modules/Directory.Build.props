@@ -1,0 +1,29 @@
+<Project>
+  <Import Project="../Directory.Build.props" />
+
+  <!-- A "lesson project" is one named like M03.Linq. Helper projects inside a module
+       (M17.SourceGenerators.Generator, M15.Performance.Benchmarks) opt out by name. -->
+  <PropertyGroup>
+    <IsLessonProject>$([System.Text.RegularExpressions.Regex]::IsMatch('$(MSBuildProjectName)', '^M\d\d\.[A-Za-z]+$'))</IsLessonProject>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(IsLessonProject)' == 'True'">
+    <OutputType>Exe</OutputType>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>$(MSBuildProjectName)</RootNamespace>
+    <!-- Silenced analyzer nags that would distract in lesson code (xUnit style hints, and "unused field" in exercise stubs you have not filled in yet). -->
+    <NoWarn>$(NoWarn);xUnit1051;xUnit2012;xUnit2013;xUnit2017;CS0649;CS0414;CS0169;CS9113</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsLessonProject)' == 'True'">
+    <PackageReference Include="xunit.v3" />
+    <Using Include="Xunit" />
+
+    <!-- THE SWITCH. Tests never name the Exercises or Solutions namespace directly. This global
+         using decides which one they compile against:
+           dotnet test                       -> your code in Exercises/
+           dotnet test -p:UseSolutions=true  -> the reference code in Solutions/ -->
+    <Using Include="$(MSBuildProjectName).Exercises" Condition="'$(UseSolutions)' != 'true'" />
+    <Using Include="$(MSBuildProjectName).Solutions" Condition="'$(UseSolutions)' == 'true'" />
+  </ItemGroup>
+</Project>

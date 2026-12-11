@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Like module 22: C# 7.3, and on Windows built and tested for .NET Framework 4.8 AND .NET 10,
+       so everything here is code you can use in a Framework code base. -->
+  <PropertyGroup>
+    <TargetFramework></TargetFramework>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('Windows')) Or '$(CompileForNetFramework)' == 'true'">net48;net10.0</TargetFrameworks>
+    <LangVersion>7.3</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <DefineConstants Condition="'$(UseSolutions)' == 'true'">$(DefineConstants);USE_SOLUTIONS</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="@(Using)" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- HttpClient is a separate assembly on .NET Framework. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+</Project>

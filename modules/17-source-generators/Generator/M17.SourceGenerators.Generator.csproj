@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Generators run INSIDE the compiler (also inside Visual Studio on .NET Framework),
+         so they must target netstandard2.0, whatever your app targets. -->
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>M17.SourceGenerators</RootNamespace>
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
