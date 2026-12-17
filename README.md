@@ -176,6 +176,11 @@ flowchart TB
       m25 --> m26["26 State machines and durable workflows"] --> m27["27 Batching, chunking, caching and loaders"] --> m28["28 Real time and devices"] --> m29["29 Windows services and on-premises operations"]
     end
     FX -.-> INT
+    subgraph SQLD["SQL Server in depth (runs on .NET Framework too)"]
+      direction LR
+      m36["36 Advanced T-SQL, and SQL or C#"] --> m37["37 Performance and concurrency"] --> m38["38 Across databases and servers"]
+    end
+    m21 -.-> SQLD
     I -.-> CAP(["Capstone: Task tracker API<br/>start after 09, extend with every later module"])
     A -.-> CAP
     E -.-> CAP
@@ -212,6 +217,9 @@ flowchart TB
 | 27 | [Batching, chunking, caching and loaders](modules/27-batching-caching-loaders) | advanced | save round trips and memory: lazy chunking, micro-batching by size or time, a bulk load that isolates bad rows, keyset paging, a cache with expiry and invalidation, a cache that serves the last known value when its source is down, and a loader that turns N+1 queries into one |
 | 28 | [Real time and devices](modules/28-realtime-devices) | advanced | from the machine to the screen: MQTT topic filters, a Modbus request with its checksum, a response parser that tells a refusal from garbage, report by exception with a deadband, store and forward for a dead link, a SignalR-style hub with groups, and a monitor that knows when a device went quiet |
 | 29 | [Windows services and on-premises operations](modules/29-windows-services-operations) | advanced | code that runs for months with nobody watching: a worker loop that survives bad rounds, start and stop as Windows expects them (with a `ServiceBase` shell and a `BackgroundService` shell), layered configuration, secrets kept out of files and logs, W3C trace ids across programs, an ambient trace context, and health checks |
+| 36 | [Advanced T-SQL, and SQL or C#](modules/36-advanced-tsql) | advanced | answer real plant questions in one query: the latest reading per machine, counter deltas across PLC restarts, downtime per shift, an equipment tree, set-based saves with table-valued parameters, a temporal table's history, and decide what belongs in SQL, in C# or in LINQ (EF6 on Framework). Runs on .NET Framework too |
+| 37 | [SQL Server performance and concurrency](modules/37-sql-performance) | advanced | measure a query by its logical reads, write conditions an index can use, design an index for a query, read an execution plan, read without waiting and without lying (snapshot), make deadlocks rare and harmless, and delete a year of data without stopping the plant |
+| 38 | [Across databases and servers](modules/38-across-databases) | advanced | reach other databases through synonyms, change two databases in one transaction without MSDTC, keep a copy in sync with change tracking, prove two systems agree, choose per read between primary and replica, and join two servers' data in code |
 | ★ | [Capstone: Task tracker API](capstone) | all | extend a real service through eleven staged challenges |
 
 **Working on the classic .NET Framework (4.x)?** The course is written for modern .NET, and about

@@ -98,4 +98,13 @@
   <Folder Name="/modules/29-windows-services-operations/">
     <Project Path="modules/29-windows-services-operations/M29.Operations.csproj" />
   </Folder>
+  <Folder Name="/modules/36-advanced-tsql/">
+    <Project Path="modules/36-advanced-tsql/M36.AdvancedTsql.csproj" />
+  </Folder>
+  <Folder Name="/modules/37-sql-performance/">
+    <Project Path="modules/37-sql-performance/M37.SqlPerformance.csproj" />
+  </Folder>
+  <Folder Name="/modules/38-across-databases/">
+    <Project Path="modules/38-across-databases/M38.AcrossDatabases.csproj" />
+  </Folder>
 </Solution>

@@ -137,3 +137,13 @@ store and forward, SignalR) and
 [module 29](../modules/29-windows-services-operations/README.md) (Windows services, settings,
 secrets, tracing and health checks on your own servers). Do them in order. They need modules 04, 06 and 22, and they run on .NET Framework as
 well as on modern .NET.
+
+**Do you write SQL for production databases?** After [module 21](../modules/21-sql-server/README.md),
+the SQL Server track goes deeper:
+[module 36](../modules/36-advanced-tsql/README.md) (window functions, CTEs, set-based saves,
+temporal tables, and when to use SQL, C# or LINQ),
+[module 37](../modules/37-sql-performance/README.md) (measuring, indexes, execution plans,
+blocking and deadlocks) and
+[module 38](../modules/38-across-databases/README.md) (several databases and servers, keeping
+copies in sync, and choosing between strict and eventual consistency). They run on .NET
+Framework as well, and their tests need a SQL Server (LocalDB is enough).
