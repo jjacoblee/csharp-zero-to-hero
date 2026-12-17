@@ -2,6 +2,29 @@
 
 **Level:** intermediate · **Time:** 2 hours · **Prerequisites:** 07
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The same collector runs in three plants, each with different PLC addresses, poll
+intervals and SQL servers. Today there are three copies of the code, each with a few values changed
+by hand.
+
+**What goes wrong.** The copies drift: a fix lands in one plant and not the others. A typo in a
+setting ("5s" where 5000 was expected) is found only when that code path first runs, at 3 a.m.
+
+**The solved pattern.** **One build, settings in layers, checked at startup.** Defaults ship with
+the program; each plant adds a file or environment variables on top. Settings are read into typed
+classes and validated when the service starts, so a bad value stops it with a clear message before
+it touches a machine. This is how ASP.NET Core and every twelve-factor app is configured. Exercises
+1 and 3 bind settings to classes, 2 reads feature flags, 4 validates, and 5 picks up a change
+without a restart.
+
+**Interview version:** "What is the difference between `IOptions`, `IOptionsSnapshot` and
+`IOptionsMonitor`?"
+**Job version:** one build for all three plants, and a typo in plant B's file stops the service at
+startup instead of at 3 a.m.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

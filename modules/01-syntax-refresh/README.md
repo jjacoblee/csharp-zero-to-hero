@@ -2,6 +2,28 @@
 
 **Level:** refresher · **Time:** 1–2 hours · **Prerequisites:** none
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** You inherit the last contractor's data collector: one `Program.cs`, 3,000 lines,
+written in a newer C# than the one you learned. Switch expressions, `?.`, `??=`, records, tuples and
+`var` on every line. The plant manager needs one timeout changed by Friday.
+
+**What goes wrong.** You read it like C# from 2012, guess what `x is { Length: > 0 }` means, and
+change the wrong branch. Or you rewrite the parts you do not understand "in a style you know", and
+the change is so big that nobody can review it.
+
+**The solved pattern.** **Real code uses a small set of constructs over and over.** Learn to read
+about twenty of them on sight (interpolated strings, pattern matching, tuples, records, `?.` and
+`??`, collection expressions, local functions) and the 3,000 lines become ordinary code. Each
+exercise drills a few of them on a task you meet every week: counting words, parsing a value safely,
+keeping the last N readings.
+
+**Interview version:** "Reverse a string without using any built-in functions."
+**Job version:** read someone else's modern C# fast enough to change one line safely, and write new
+code the next person can read.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

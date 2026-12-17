@@ -2,6 +2,27 @@
 
 **Level:** advanced · **Time:** 2 hours · **Prerequisites:** 04, 07, 12
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The old system drops label files into a folder. Your code must import them every
+five seconds, forever, on a server nobody logs into.
+
+**What goes wrong.** A timer fires every five seconds even when an import takes seven, so two
+imports run at once and a file is loaded twice. One exception ends the loop, and nobody notices for
+three days. A deploy kills the program halfway through a file.
+
+**The solved pattern.** **A hosted loop that waits for itself, survives one failure, and stops when
+asked.** `BackgroundService` runs the loop inside the .NET host. `PeriodicTimer` never starts a tick
+before the last one ends. Each round has its own `try/catch`. A bounded queue sits between the part
+that finds work and the part that does it. The stop signal is passed everywhere. Exercise 1 is the
+heartbeat loop, 2 the queue, and 3 the worker. Module 29 runs it as a Windows service.
+
+**Interview version:** "Implement the producer-consumer problem."
+**Job version:** a loop that runs for months, never overlaps itself, survives a bad file and stops
+cleanly when the server is patched.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

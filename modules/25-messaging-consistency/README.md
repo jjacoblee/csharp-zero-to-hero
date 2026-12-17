@@ -8,6 +8,28 @@
 > correct software anyway: the **outbox** and **inbox** patterns, queues and dead letters,
 > **sagas** for multi-step operations, and **reconciliation** as the safety net.
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** An order is saved in the MES, and a message must tell the ERP. The save works;
+the message is lost when the broker restarts. The ERP never hears about the order, and nobody
+notices until the customer calls.
+
+**What goes wrong.** Two writes, to two systems, cannot both be guaranteed by one transaction. Send
+first and the save may fail; save first and the send may fail. Either way, the systems disagree, and
+nothing finds out.
+
+**The solved pattern.** **Write the message into your own database with the data, then deliver it
+until it arrives.** The outbox stores the message in the same transaction as the order. A relay
+sends it, again if needed. The receiver's inbox ignores repeats. Work across systems that cannot be
+rolled back is undone step by step (a saga). A reconciler compares both sides every night as the
+last safety net. NServiceBus and MassTransit package the outbox and inbox for .NET. Exercises 1 to 6
+build each piece in that order.
+
+**Interview version:** "Explain the CAP theorem."
+**Job version:** the MES and the ERP agree on every order by morning, even after a broker restart.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

@@ -8,6 +8,27 @@
 > **Idempotency** is how the receiver is built so that "try again" is safe. Either half alone is
 > dangerous. Retries without idempotency create duplicates; idempotency without retries loses work.
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The MES asks the ERP to book 5 valves. The ERP books them, but the network drops
+before the answer arrives. The MES retries. Now 10 valves are booked, and purchasing orders 5 more.
+
+**What goes wrong.** Two problems at once. Every client retries at the same moment, so the
+recovering server is flattened again (a retry storm). And a retry of a request that did succeed does
+the work twice.
+
+**The solved pattern.** **Retry with growing, random waits, and make the work safe to repeat.** Wait
+longer after each failure, with random jitter so clients spread out. Retry only what can succeed on
+a second try, and give each attempt its own time limit. Send an idempotency key with each request,
+so the server recognises the retry and returns the first answer instead of booking again. Stripe's
+API takes idempotency keys, and AWS's SDKs retry with backoff and jitter. Exercises 1 to 4 build the
+retry, 5 the idempotent endpoint, and 6 counters that survive duplicate messages.
+
+**Interview version:** "Explain exponential backoff."
+**Job version:** the network drops at the worst moment, and the ERP still books exactly 5 valves.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

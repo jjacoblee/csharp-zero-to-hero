@@ -2,6 +2,26 @@
 
 **Level:** expert · **Time:** 3 hours · **Prerequisites:** 04, 14
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The part counter on the dashboard is two to five parts short of the PLC at the
+end of every shift. Nobody can reproduce it at a desk.
+
+**What goes wrong.** Two threads run `count += 1` on the same field. That is a read, an add and a
+write, and when two of them interleave, one increment is lost. Someone adds `lock` everywhere, and a
+month later two locks taken in opposite order freeze the service.
+
+**The solved pattern.** **Don't share if you can avoid it; if you must, use the right tool.** Pass
+work through a `Channel` so one thread owns the data. For a single counter, `Interlocked` makes the
+add one step. For several fields that change together, a short `lock`. For async code, a
+`SemaphoreSlim`. Exercise 1 is the counter, 2 a lock around a balance, 3 and 4 the async versions,
+and 5 a pipeline of channels. Module 30 applies this to machines and screens.
+
+**Interview version:** "What is a deadlock? Name the four conditions for one."
+**Job version:** a part counter that matches the PLC at the end of every shift.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

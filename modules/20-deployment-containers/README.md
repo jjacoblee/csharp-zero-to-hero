@@ -2,6 +2,27 @@
 
 **Level:** advanced → expert · **Time:** 3 hours · **Prerequisites:** 08, 09, 12, 14
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The service works on your machine and fails on the plant server: a different
+path, a missing setting. And every deploy stops it in the middle of writing a batch.
+
+**What goes wrong.** The code is rebuilt for each environment, so what you tested is not what runs.
+"Running" in the Services window says nothing about whether it can reach the database. The deploy
+kills the process mid-write, and someone fixes the half-written batch by hand.
+
+**The solved pattern.** **Build once, configure from outside, report real health, stop gracefully.**
+One build moves through test and production unchanged; only the settings differ. Health checks test
+the database and the devices, not just the process. The service says "not ready" while it starts and
+again as it stops, and it finishes its current work before exiting. Containers package all of this.
+Exercise 1 reads settings from the environment, 2 checks a dependency, 3 is the ready flag, and 4
+and 5 wire it up.
+
+**Interview version:** "What is Docker?"
+**Job version:** deploy on a Tuesday afternoon without anyone on the line noticing.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

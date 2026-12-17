@@ -2,6 +2,27 @@
 
 **Level:** expert · **Time:** 3 hours · **Prerequisites:** 07, 08, 09
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The SQL `sa` password is in `appsettings.json` on a shared drive. The internal
+API checks a key that is hard-coded in three programs. The webhook endpoint accepts any request.
+
+**What goes wrong.** Secrets end up in files and in Git history, where they stay forever. Home-made
+login stores passwords as fast hashes that a laptop can reverse in hours. Anyone who finds the
+webhook address can send it fake orders.
+
+**The solved pattern.** **Use the standards, and keep secrets out of the code.** Signed tokens for
+who you are, policies for what you may do, slow salted hashes for passwords, secrets supplied by the
+server at runtime, and HMAC signatures on webhooks, checked in constant time. These are the same
+building blocks every bank and cloud provider uses. Exercise 1 issues tokens, 2 and 3 decide access,
+4 hashes passwords, and 5 checks a webhook signature.
+
+**Interview version:** "Explain how HTTPS works."
+**Job version:** nothing secret in the repository, and a copied file share gives an attacker nothing
+they can use.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

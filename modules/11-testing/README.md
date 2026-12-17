@@ -2,6 +2,27 @@
 
 **Level:** intermediate → advanced · **Time:** 3 hours · **Prerequisites:** 07, 09, 10
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** A small fix to the shift totals passes every check on day shift. That night, the
+C shift report is empty, because the night shift crosses midnight and nobody tested that.
+
+**What goes wrong.** The logic calls `DateTime.Now` and the database directly, so the only way to
+test the night shift is to wait for the night. So there are no tests, and every fix is checked by
+hand on the cases someone remembers.
+
+**The solved pattern.** **Make time and the outside world replaceable, then test the edges.** Ask
+for the clock and the database through the constructor; in tests, hand in fakes you control. Then
+write a test for each boundary: 22:00, 05:59, midnight, the night the clocks change. Test the whole
+API in memory the way a caller would. Exercise 1 injects the clock, 2 writes a fake, 3 lists
+boundary cases as data, and 4 runs the real API in a test.
+
+**Interview version:** "Write unit tests for this function."
+**Job version:** run the night shift at your desk in 20 milliseconds, every time you change the
+code.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

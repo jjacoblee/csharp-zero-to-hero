@@ -9,6 +9,27 @@
 > (caching), and collect scattered questions into one (**loaders**). All of it in plain C# that
 > runs on .NET Framework.
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The OEE dashboard on 20 screens refreshes every 15 seconds and runs 4,800 queries
+a minute. The SQL server is at 90%, and the night-shift import times out.
+
+**What goes wrong.** One round trip per tile, per screen, per refresh. The import reads a 2 GB file
+into memory at once and inserts rows one by one. When the database is slow for a minute, every
+screen shows an error.
+
+**The solved pattern.** **Fewer trips, smaller pieces, and remember what you just read.** Group many
+small requests into one. Read and write big data in chunks and pages. Keep recent answers for a
+short time (cache-aside), and show the last good value with its age when the source is down.
+Facebook's DataLoader made "ask now, fetch once" famous. Exercises 1 to 4 batch and chunk, 5 and 6
+cache, and 7 is the loader that merges requests.
+
+**Interview version:** "Implement an LRU cache."
+**Job version:** the same dashboards on 80 queries a minute, still showing numbers when the database
+hiccups.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

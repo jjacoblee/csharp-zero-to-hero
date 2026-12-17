@@ -2,6 +2,27 @@
 
 **Level:** expert · **Time:** 3 hours · **Prerequisites:** 05, 07, 11
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The batch release rules live in the click handler of a WinForms screen:
+`btnRelease_Click` is 400 lines with SQL in the middle. Now the new web screen needs the same rules.
+
+**What goes wrong.** You cannot test a rule without clicking a button. The web screen copies the
+rules, and within a year the two screens release batches differently. A change for one breaks the
+other, because nobody can see where a rule starts and ends.
+
+**The solved pattern.** **Rules in the middle, everything else depends on them.** A domain object
+protects its own rules (a batch cannot be released before its checks pass). Screens and the database
+depend on the rules, never the other way round. Each feature lives in one folder, from request to
+database (a "vertical slice"). Exercise 1 builds the domain object, 2 and 3 send requests through
+one pipeline with validation, 4 is one slice, and 5 wires it up.
+
+**Interview version:** "Design Twitter."
+**Job version:** move one rule out of a click handler so both screens and a test can use it, without
+stopping the line.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

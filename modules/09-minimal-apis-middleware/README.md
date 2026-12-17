@@ -2,6 +2,28 @@
 
 **Level:** intermediate · **Time:** 3 hours · **Prerequisites:** 04, 07, 08
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The MES team wants `GET /lines/{id}/status` from your service. A week later,
+quality wants three more endpoints, and maintenance wants two.
+
+**What goes wrong.** Every endpoint repeats the API key check, the logging, the `try/catch` and its
+own error format. One of them forgets the key check. Errors come back as an HTML page, or as `200
+OK` with the word "error" in the body, and the MES team parses them by hand.
+
+**The solved pattern.** **Write the shared work once, around every request.** The middleware
+pipeline runs request ids, authentication, logging and error handling before and after each
+endpoint, so each endpoint is a few lines of real logic. Errors use the standard "problem details"
+format (RFC 9457), so every caller handles them the same way. Exercise 1 maps the endpoints, 2 is
+middleware, 3 guards a group of endpoints, 4 turns an exception into a clean error, and 5 puts it
+together.
+
+**Interview version:** "What happens when you type a URL into a browser?"
+**Job version:** add an endpoint in five lines, knowing that security, logging and errors are
+already handled.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 
