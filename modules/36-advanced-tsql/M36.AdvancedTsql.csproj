@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Like modules 22 to 29: C# 7.3, and on Windows built and tested for .NET Framework 4.8 AND
+       .NET 10, so every query and every line of C# here works in a Framework code base.
+       Needs a SQL Server for most tests (see "Get a SQL Server" in the README); exercises 7 and 8
+       run without one. -->
+  <PropertyGroup>
+    <TargetFramework></TargetFramework>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('Windows')) Or '$(CompileForNetFramework)' == 'true'">net48;net10.0</TargetFrameworks>
+    <LangVersion>7.3</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <DefineConstants Condition="'$(UseSolutions)' == 'true'">$(DefineConstants);USE_SOLUTIONS</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="@(Using)" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="Dapper" />
+    <!-- Entity Framework 6, the ORM of most .NET Framework code bases (exercise 8). Version 6.5
+         also runs on modern .NET, and its SQL Server provider uses Microsoft.Data.SqlClient. -->
+    <PackageReference Include="EntityFramework" />
+    <PackageReference Include="Microsoft.EntityFramework.SqlServer" />
+  </ItemGroup>
+</Project>

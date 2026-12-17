@@ -18,6 +18,10 @@
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Data.SqlClient" Version="6.1.8" />
     <PackageVersion Include="Dapper" Version="2.1.100" />
+    <!-- Entity Framework 6 (modules 36 to 38): the ORM of .NET Framework code bases. 6.5 runs on
+         net48 and on modern .NET; its SQL Server provider is built on Microsoft.Data.SqlClient. -->
+    <PackageVersion Include="EntityFramework" Version="6.5.1" />
+    <PackageVersion Include="Microsoft.EntityFramework.SqlServer" Version="6.5.1" />
     <!-- .NET Framework module (22): builds for net48 as well. The Microsoft.Extensions packages still support it. -->
     <PackageVersion Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
