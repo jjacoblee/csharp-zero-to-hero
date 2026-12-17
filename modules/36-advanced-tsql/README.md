@@ -95,6 +95,11 @@ systems**, the combining happens in C#, and there is a right and a very wrong wa
 - No server at hand? Exercises 7 and 8 run without one. The others are skipped, not failed.
 - Read `Support/Schema.cs` once. It is the plant: equipment, readings, counter samples, state
   changes, settings and recipes, with a comment on every row that matters.
+- Want to look at the data in SSMS first? `.\course db 36` creates the database and fills it
+  ([`database/setup.sql`](database/setup.sql), then [`database/seed.sql`](database/seed.sql)), on
+  LocalDB or the server in `COURSE_SQLSERVER`. `.\course db 36 seed` puts the rows back to the
+  start. The tests do the same on their own, so this step is optional. Without PowerShell, open the
+  two files in SSMS and run them in that order.
 
 ## The short version, for experienced developers
 

@@ -88,6 +88,11 @@ correct (**snapshot isolation**), and let the victim try again.
 - SSMS or Azure Data Studio is very useful here: run the queries from the exercises with
   "Include Actual Execution Plan" (Ctrl+M in SSMS) and look at the pictures.
 - No server? Exercise 1's parser, exercise 4 and parts of exercises 6 and 7 run without one.
+- Want to look at the data in SSMS first? `.\course db 37` creates the database and fills it
+  ([`database/setup.sql`](database/setup.sql), then [`database/seed.sql`](database/seed.sql)), on
+  LocalDB or the server in `COURSE_SQLSERVER`. `.\course db 37 seed` puts the rows back to the
+  start. The tests do the same on their own, so this step is optional. Without PowerShell, open the
+  two files in SSMS and run them in that order.
 
 ## The short version, for experienced developers
 

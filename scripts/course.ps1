@@ -43,6 +43,30 @@ function Invoke-Dotnet {
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 
+# Runs a .sql file the way SSMS does: batches separated by lines that say GO.
+# Uses System.Data.SqlClient, which comes with Windows PowerShell and PowerShell 7.
+function Invoke-SqlFile([string] $ConnectionString, [string] $Path) {
+    Write-Host "running $Path"
+    $text = [System.IO.File]::ReadAllText((Resolve-Path $Path))
+    $batches = [regex]::Split($text, '(?im)^\s*GO\s*$') | Where-Object { $_.Trim() }
+    $connection = New-Object System.Data.SqlClient.SqlConnection $ConnectionString
+    $connection.Open()
+    try {
+        foreach ($batch in $batches) {
+            $command = $connection.CreateCommand()
+            $command.CommandText = $batch
+            $command.CommandTimeout = 600
+            [void] $command.ExecuteNonQuery()
+        }
+    }
+    finally { $connection.Dispose() }
+}
+
+function Get-SqlServer {
+    if ($env:COURSE_SQLSERVER) { return $env:COURSE_SQLSERVER }
+    'Server=(localdb)\MSSQLLocalDB;Integrated Security=true'
+}
+
 switch ($Command) {
     'help' {
         @'
@@ -56,6 +80,11 @@ Course commands:   .\course <command> [module] [extra]
     solutions 07         run the same tests against the reference Solutions/
     watch 07             re-run your exercise tests every time you save
     progress             a table of how many exercise tests pass per module
+
+  SQL Server modules (36 to 38)
+    db 36                create the module's database(s) and fill them (database/setup.sql + seed.sql)
+    db 36 seed           only put the tables and rows back to the start (database/seed.sql)
+                         Uses LocalDB, or the server in the COURSE_SQLSERVER environment variable.
 
   Whole repo
     restore              restore NuGet packages
@@ -95,6 +124,14 @@ Course commands:   .\course <command> [module] [extra]
         else { Invoke-Dotnet test --project $dir }
     }
 
+    'db' {
+        $dir = Resolve-Module $Module
+        if (-not (Test-Path "$dir/database/seed.sql")) { Fail "module '$Module' has no database scripts (modules 36 to 38 do)" }
+        $server = Get-SqlServer
+        if ($Extra -ne 'seed') { Invoke-SqlFile $server "$dir/database/setup.sql" }
+        Invoke-SqlFile $server "$dir/database/seed.sql"
+        Write-Host "done. Connect SSMS to the same server to look at the data." -ForegroundColor Green
+    }
     'progress' {
         Write-Host 'Building...'
         & dotnet build | Out-Null

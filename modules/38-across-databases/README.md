@@ -92,6 +92,11 @@ regularly, cheaply (a few totals per day), and look closely only where the total
   The tests create **two** databases on it, `CSharpCourse_M38_Mes` and `CSharpCourse_M38_Erp`,
   and switch on change tracking in the first.
 - No server? Exercise 5, the input checks of exercise 1 and the C# part of exercise 6 run without one.
+- Want to look at the data in SSMS first? `.\course db 38` creates the two databases and fills them
+  ([`database/setup.sql`](database/setup.sql), then [`database/seed.sql`](database/seed.sql)), on
+  LocalDB or the server in `COURSE_SQLSERVER`. `.\course db 38 seed` puts the rows back to the
+  start. The tests do the same on their own, so this step is optional. Without PowerShell, open the
+  two files in SSMS and run them in that order.
 
 ## The short version, for experienced developers
 
