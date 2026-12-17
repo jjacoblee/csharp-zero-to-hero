@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/banner.png" alt="C# zero to hero: learn modern C# and .NET by doing. 29 modules, 160+ exercises, 380 animations, 1,100+ tests, on .NET 10 and .NET Framework 4.8" width="100%">
+<img src="docs/media/banner.png" alt="C# zero to hero: learn modern C# and .NET by doing. 35 modules, 190+ exercises, 470 animations, 1,500+ tests, on .NET 10 and .NET Framework 4.8" width="100%">
 
 <p><b>A course you do, not a course you watch.</b><br>
 From your first line of C# to the topics senior .NET engineers are asked about, one failing test at a time.</p>
@@ -10,8 +10,8 @@ From your first line of C# to the topics senior .NET engineers are asked about, 
 <img src="https://img.shields.io/badge/.NET-10%20LTS-512BD4" alt=".NET 10 LTS">
 <img src="https://img.shields.io/badge/C%23-14-239120" alt="C# 14">
 <img src="https://img.shields.io/badge/.NET%20Framework-4.8-5C2D91" alt=".NET Framework 4.8">
-<img src="https://img.shields.io/badge/modules-29-58a6ff" alt="29 modules">
-<img src="https://img.shields.io/badge/tests-1%2C100%2B-3fb950" alt="1,100+ tests">
+<img src="https://img.shields.io/badge/modules-35-58a6ff" alt="35 modules">
+<img src="https://img.shields.io/badge/tests-1%2C500%2B-3fb950" alt="1,500+ tests">
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
@@ -24,7 +24,7 @@ From your first line of C# to the topics senior .NET engineers are asked about, 
 <a href="docs/GLOSSARY.md">Glossary</a>
 </p>
 
-<a href="docs/media/trailer.mp4"><img src="docs/media/trailer.gif" alt="Trailer: every exercise is a failing test, two animations for every exercise, 29 modules from first line to senior topics" width="880"></a>
+<a href="docs/media/trailer.mp4"><img src="docs/media/trailer.gif" alt="Trailer: every exercise is a failing test, two animations for every exercise, 35 modules from first line to senior topics" width="880"></a>
 
 <p><sub>The 45-second trailer. Click it for the <a href="docs/media/trailer.mp4">video you can pause</a>.</sub></p>
 
@@ -35,7 +35,7 @@ From your first line of C# to the topics senior .NET engineers are asked about, 
 A learn-by-doing course that takes you from your first lines of C# to the topics senior .NET
 engineers are asked about: dependency injection, async, EF Core, testing, observability,
 performance, concurrency, architecture, security and deployment. It is built on **.NET 10 (LTS)
-and C# 14**: twenty-nine modules plus a capstone API that ties them together.
+and C# 14**: thirty-five modules plus a capstone API that ties them together.
 
 It is designed to be used **on your own**. Every module explains its topic in plain words with
 diagrams, every exercise has a short animation, a step-by-step plan and hints you can reveal one
@@ -47,6 +47,7 @@ at a time, and the tests tell you immediately whether you got it right.
 | **Two animations for every exercise** | One teaches the idea with pictures and no solution code. The other steps through the finished solution line by line, with the values as it runs. |
 | **Made to be used alone** | Plain-words explanations, diagrams, hints you reveal one at a time, a guide for when you are stuck and a glossary. No instructor and no AI needed. |
 | **The parts courses usually skip** | Retries and idempotency, messaging, durable workflows, devices and Windows services, written so that they also run on .NET Framework 4.8. |
+| **Real problems, not puzzles** | Every module opens with a real-world example: a situation you will meet at work, what goes wrong, and the pattern that already solves it, next to the interview question it is usually reduced to. |
 
 > **New to C#, or never used TypeScript?** Read [Start here](docs/START-HERE.md) first (15 minutes).
 > The course was first written for a TypeScript developer, and those comparisons are still in
@@ -63,7 +64,7 @@ Every module has the same parts:
 
 | Part | What it is |
 | --- | --- |
-| `README.md` | **In plain words** (the idea from scratch, diagrams, key terms), the deeper reference with TypeScript / Node comparisons, an animation of the idea behind every exercise, and what a senior engineer would point out |
+| `README.md` | a **real-world example** (the situation, what goes wrong, the solved pattern), **In plain words** (the idea from scratch, diagrams, key terms), the deeper reference with TypeScript / Node comparisons, an animation of the idea behind every exercise, and what a senior engineer would point out |
 | `Examples/` | runnable, passing tests that demonstrate each idea. Read them, change them, break them |
 | `Exercises/` | **your work**: stubs that throw `NotImplementedException("TODO")` |
 | `Tests/` | the tests that grade your exercises |
@@ -176,6 +177,12 @@ flowchart TB
       m25 --> m26["26 State machines and durable workflows"] --> m27["27 Batching, chunking, caching and loaders"] --> m28["28 Real time and devices"] --> m29["29 Windows services and on-premises operations"]
     end
     FX -.-> INT
+    subgraph PLANT["On the plant floor: software that touches machines (runs on .NET Framework too)"]
+      direction LR
+      m30["30 Concurrency in control software"] --> m31["31 Time, clocks and units"] --> m32["32 Fail-safe design"]
+      m32 --> m33["33 Changing a running plant"] --> m34["34 Legacy code"] --> m35["35 Production debugging"]
+    end
+    INT -.-> PLANT
     I -.-> CAP(["Capstone: Task tracker API<br/>start after 09, extend with every later module"])
     A -.-> CAP
     E -.-> CAP
@@ -212,6 +219,12 @@ flowchart TB
 | 27 | [Batching, chunking, caching and loaders](modules/27-batching-caching-loaders) | advanced | save round trips and memory: lazy chunking, micro-batching by size or time, a bulk load that isolates bad rows, keyset paging, a cache with expiry and invalidation, a cache that serves the last known value when its source is down, and a loader that turns N+1 queries into one |
 | 28 | [Real time and devices](modules/28-realtime-devices) | advanced | from the machine to the screen: MQTT topic filters, a Modbus request with its checksum, a response parser that tells a refusal from garbage, report by exception with a deadband, store and forward for a dead link, a SignalR-style hub with groups, and a monitor that knows when a device went quiet |
 | 29 | [Windows services and on-premises operations](modules/29-windows-services-operations) | advanced | code that runs for months with nobody watching: a worker loop that survives bad rounds, start and stop as Windows expects them (with a `ServiceBase` shell and a `BackgroundService` shell), layered configuration, secrets kept out of files and logs, W3C trace ids across programs, an ambient trace context, and health checks |
+| 30 | [Concurrency in control software](modules/30-control-concurrency) | expert | keep machines and screens safe from each other's threads: one owner per device, snapshots that fifty readers share without a lock, a scan loop that does not drift, ordered work per line, a screen that repaints a few times a second, lock ordering, and a supervisor that restarts loops and stops them on time |
+| 31 | [Time, clocks and units](modules/31-time-clocks-units) | advanced | get time and units right on the plant floor: shifts across daylight saving changes, downtime from a monotonic clock, a PLC clock nobody set, raw counts to engineering units with a quality, counter rollover versus reset, and quantities that know their unit |
+| 32 | [Fail-safe design](modules/32-fail-safe-design) | advanced | write software that touches machines without hurting anyone: setpoint limits, select before operate, commands that expire, read-back after every write, a heartbeat watchdog that drives a safe state, and a tamper-evident audit trail |
+| 33 | [Changing a running plant](modules/33-versioning-rollout) | advanced | release while the plant keeps running: tolerant readers, versioned messages with an upgrade chain, expand, migrate and contract for a database column, feature flags by line and plant, blue/green switching with a one-step rollback, and a compatibility suite of every message ever sent |
+| 34 | [Legacy code](modules/34-legacy-code) | advanced | change code you are afraid to touch: a golden master, combination testing, seams, a sprout for a new feature, a strangler router that moves one operation at a time, and a parallel run that compares old and new on real traffic |
+| 35 | [Production debugging](modules/35-production-debugging) | advanced | find out why it broke: alerts with hysteresis, percentiles instead of averages, a hang read from thread dumps, a leak found in heap snapshots, the change that caused it found by bisecting, and one timeline from many logs with skewed clocks |
 | ★ | [Capstone: Task tracker API](capstone) | all | extend a real service through eleven staged challenges |
 
 **Working on the classic .NET Framework (4.x)?** The course is written for modern .NET, and about
@@ -219,7 +232,7 @@ half of it applies unchanged. [Module 22](modules/22-dotnet-framework) is the br
 other module has a short box, "On .NET Framework", that says what is different there. A good order
 is 01 → 04, then 22, then the rest.
 
-Roughly 101 hours of focused work. Modules 01–03 are a weekend refresher. If dependency injection
+Roughly 130 hours of focused work. Modules 01–03 are a weekend refresher. If dependency injection
 is the urgent need, the fast path is **01 → 02 → 04 → 07 → 08 → 09 → 11**, then the capstone.
 
 ## How to study a module
