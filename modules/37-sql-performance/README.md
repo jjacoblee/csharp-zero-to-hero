@@ -10,6 +10,28 @@
 > and **stop sessions from getting in each other's way** (isolation levels, lock order,
 > retries, small batches). No guessing, no `NOLOCK` everywhere.
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The line dashboard takes four seconds to refresh at 06:00 when every line
+starts, and once a week the night job fails with "was deadlocked on lock resources". The DBA is on
+holiday.
+
+**What goes wrong.** People guess: "the server is too small", "add `NOLOCK`". `NOLOCK` makes the
+screen show totals that never existed. An index is added for every complaint until writes slow
+down. Timings taken on a laptop prove nothing, because the second run is always faster.
+
+**The solved pattern.** **Measure, fix the access path, and stop sessions from getting in each
+other's way.** Count logical reads, not milliseconds. Read the execution plan for scans, key
+lookups, sorts and implicit conversions. Write conditions the index can use and design one index
+per hot query. Read with snapshot isolation instead of `NOLOCK`, take locks in one order everywhere,
+retry the deadlock victim, and delete in small batches. Exercises 1 to 4 find and fix slow queries,
+5 to 7 the locking problems.
+
+**Interview version:** "What is the difference between a clustered and a nonclustered index?"
+**Job version:** the dashboard is fast at 06:00 and the night job has not deadlocked in a month.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

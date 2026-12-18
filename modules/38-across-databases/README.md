@@ -11,6 +11,29 @@
 > find where they disagree, and how to decide, read by read, whether "a few seconds old" is
 > acceptable or not.
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** Shipping a pallet must record it in the MES and take it off the ERP's stock.
+The ERP needs a copy of the MES orders. Finance asks at month end whether production in both systems
+agrees. Reports should run on the readable secondary, not on the server the lines use.
+
+**What goes wrong.** Two separate writes: one succeeds, one times out, and the systems disagree for
+ever. `TransactionScope` with two connection strings quietly needs MSDTC, which the new server does
+not have. A "changed since" sync misses deletes. The operator saves an order, refreshes, and does
+not see it, because the screen reads a replica that is three seconds behind.
+
+**The solved pattern.** **Give each fact one owner, and choose consistency per read.** On one
+server, one connection and one transaction cover several databases (synonyms keep the names out of
+the code). Across servers, each side commits its own work and the other learns of it: an outbox,
+or a change-tracking sync that stores its version with the data. Reconcile regularly with totals
+per day. Decisions read the primary; displays may read a copy. Exercises 1 and 2 are one server,
+3, 4 and 6 two systems that must agree, 5 choosing where to read.
+
+**Interview version:** "Explain the CAP theorem."
+**Job version:** the ERP's stock matches what left the dock, and you can prove it at month end.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

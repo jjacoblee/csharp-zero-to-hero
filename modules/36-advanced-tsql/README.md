@@ -10,6 +10,31 @@
 > is a loop of queries, a wrong number, or both. This module teaches those patterns, and where
 > the work belongs: in the database, or in C#, or in LINQ with Entity Framework 6.
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The plant manager wants a screen with the latest reading of every machine,
+the parts per hour from the PLC counters, and the downtime per shift. The data is all there, in
+three tables of a few million rows.
+
+**What goes wrong.** The first version loads everything into C# and loops: slow, and it grows with
+the data. The second uses `GROUP BY MAX` and returns two rows for a machine with two readings in
+the same second. Counter deltas go negative after a PLC restart. A machine that never reported
+disappears from the screen, and nobody notices that it is the one that stopped.
+
+**The solved pattern.** **Ask the question in one set-based query, and know which side does what.**
+Window functions (`ROW_NUMBER`, `LAG`, `LEAD`, running `SUM`) answer "per machine, in order"
+questions in one pass. CTEs give each step a name. Recursive CTEs walk an equipment tree.
+Table-valued parameters save a whole list in one round trip. Temporal tables keep history without
+triggers. The database filters, groups and joins; C# formats, combines systems and holds the
+business rules; LINQ (EF6 on Framework) writes the simple queries for you, and you check its SQL.
+Exercises 1 to 3 are the windows, 4 the tree, 5 and 6 the saves and history, 7 and 8 SQL versus C#
+versus LINQ.
+
+**Interview version:** "Find the second-highest salary with a window function."
+**Job version:** one row per machine, always, including the machine that went silent.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 
