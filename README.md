@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/banner.png" alt="C# zero to hero: learn modern C# and .NET by doing. 35 modules, 190+ exercises, 470 animations, 1,500+ tests, on .NET 10 and .NET Framework 4.8" width="100%">
+<img src="docs/media/banner.png" alt="C# zero to hero: learn modern C# and .NET by doing. 38 modules, 210+ exercises, 520 animations, 1,600+ tests, on .NET 10 and .NET Framework 4.8" width="100%">
 
 <p><b>A course you do, not a course you watch.</b><br>
 From your first line of C# to the topics senior .NET engineers are asked about, one failing test at a time.</p>
@@ -10,8 +10,8 @@ From your first line of C# to the topics senior .NET engineers are asked about, 
 <img src="https://img.shields.io/badge/.NET-10%20LTS-512BD4" alt=".NET 10 LTS">
 <img src="https://img.shields.io/badge/C%23-14-239120" alt="C# 14">
 <img src="https://img.shields.io/badge/.NET%20Framework-4.8-5C2D91" alt=".NET Framework 4.8">
-<img src="https://img.shields.io/badge/modules-35-58a6ff" alt="35 modules">
-<img src="https://img.shields.io/badge/tests-1%2C500%2B-3fb950" alt="1,500+ tests">
+<img src="https://img.shields.io/badge/modules-38-58a6ff" alt="38 modules">
+<img src="https://img.shields.io/badge/tests-1%2C600%2B-3fb950" alt="1,600+ tests">
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
@@ -24,7 +24,7 @@ From your first line of C# to the topics senior .NET engineers are asked about, 
 <a href="docs/GLOSSARY.md">Glossary</a>
 </p>
 
-<a href="docs/media/trailer.mp4"><img src="docs/media/trailer.gif" alt="Trailer: every exercise is a failing test, two animations for every exercise, 35 modules from first line to senior topics" width="880"></a>
+<a href="docs/media/trailer.mp4"><img src="docs/media/trailer.gif" alt="Trailer: every exercise is a failing test, two animations for every exercise, 38 modules from first line to senior topics" width="880"></a>
 
 <p><sub>The 45-second trailer. Click it for the <a href="docs/media/trailer.mp4">video you can pause</a>.</sub></p>
 
@@ -35,7 +35,7 @@ From your first line of C# to the topics senior .NET engineers are asked about, 
 A learn-by-doing course that takes you from your first lines of C# to the topics senior .NET
 engineers are asked about: dependency injection, async, EF Core, testing, observability,
 performance, concurrency, architecture, security and deployment. It is built on **.NET 10 (LTS)
-and C# 14**: thirty-five modules plus a capstone API that ties them together.
+and C# 14**: thirty-eight modules plus a capstone API that ties them together.
 
 It is designed to be used **on your own**. Every module explains its topic in plain words with
 diagrams, every exercise has a short animation, a step-by-step plan and hints you can reveal one
@@ -183,6 +183,11 @@ flowchart TB
       m32 --> m33["33 Changing a running plant"] --> m34["34 Legacy code"] --> m35["35 Production debugging"]
     end
     INT -.-> PLANT
+    subgraph SQLD["SQL Server in depth (runs on .NET Framework too)"]
+      direction LR
+      m36["36 Advanced T-SQL, and SQL or C#"] --> m37["37 Performance and concurrency"] --> m38["38 Across databases and servers"]
+    end
+    m21 -.-> SQLD
     I -.-> CAP(["Capstone: Task tracker API<br/>start after 09, extend with every later module"])
     A -.-> CAP
     E -.-> CAP
@@ -225,6 +230,9 @@ flowchart TB
 | 33 | [Changing a running plant](modules/33-versioning-rollout) | advanced | release while the plant keeps running: tolerant readers, versioned messages with an upgrade chain, expand, migrate and contract for a database column, feature flags by line and plant, blue/green switching with a one-step rollback, and a compatibility suite of every message ever sent |
 | 34 | [Legacy code](modules/34-legacy-code) | advanced | change code you are afraid to touch: a golden master, combination testing, seams, a sprout for a new feature, a strangler router that moves one operation at a time, and a parallel run that compares old and new on real traffic |
 | 35 | [Production debugging](modules/35-production-debugging) | advanced | find out why it broke: alerts with hysteresis, percentiles instead of averages, a hang read from thread dumps, a leak found in heap snapshots, the change that caused it found by bisecting, and one timeline from many logs with skewed clocks |
+| 36 | [Advanced T-SQL, and SQL or C#](modules/36-advanced-tsql) | advanced | answer real plant questions in one query: the latest reading per machine, counter deltas across PLC restarts, downtime per shift, an equipment tree, set-based saves with table-valued parameters, a temporal table's history, and decide what belongs in SQL, in C# or in LINQ (EF6 on Framework). Runs on .NET Framework too |
+| 37 | [SQL Server performance and concurrency](modules/37-sql-performance) | advanced | measure a query by its logical reads, write conditions an index can use, design an index for a query, read an execution plan, read without waiting and without lying (snapshot), make deadlocks rare and harmless, and delete a year of data without stopping the plant |
+| 38 | [Across databases and servers](modules/38-across-databases) | advanced | reach other databases through synonyms, change two databases in one transaction without MSDTC, keep a copy in sync with change tracking, prove two systems agree, choose per read between primary and replica, and join two servers' data in code |
 | ★ | [Capstone: Task tracker API](capstone) | all | extend a real service through eleven staged challenges |
 
 **Working on the classic .NET Framework (4.x)?** The course is written for modern .NET, and about
@@ -232,7 +240,7 @@ half of it applies unchanged. [Module 22](modules/22-dotnet-framework) is the br
 other module has a short box, "On .NET Framework", that says what is different there. A good order
 is 01 → 04, then 22, then the rest.
 
-Roughly 130 hours of focused work. Modules 01–03 are a weekend refresher. If dependency injection
+Roughly 147 hours of focused work. Modules 01–03 are a weekend refresher. If dependency injection
 is the urgent need, the fast path is **01 → 02 → 04 → 07 → 08 → 09 → 11**, then the capstone.
 
 ## How to study a module

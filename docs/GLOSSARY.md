@@ -27,6 +27,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | **API** | the set of operations one piece of software offers to another | [Start here](START-HERE.md) |
 | **API key** | a secret text that identifies the calling program, sent in a header | [23](../modules/23-apis-webhooks/README.md) |
 | **application pool** | the IIS worker process that runs a web application, and its settings | [22](../modules/22-dotnet-framework/README.md) |
+| **`APPLY`** | "for each row on the left, run this small query": `CROSS APPLY` and `OUTER APPLY` | [36](../modules/36-advanced-tsql/README.md) |
 | **array / `List<T>`** | an ordered row of values. An array has a fixed length, a list can grow | [01](../modules/01-syntax-refresh/README.md) |
 | **`ArrayPool<T>`** | a shared stock of reusable arrays | [15](../modules/15-performance/README.md) |
 | **assertion** | the check itself: `Assert.Equal(expected, actual)` | [11](../modules/11-testing/README.md) |
@@ -56,6 +57,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | **binding** | copying text settings onto the properties of a class, converting types | [08](../modules/08-configuration-options/README.md) |
 | **binding redirect** | a config line telling .NET Framework to accept a different version of a library than the one asked for | [22](../modules/22-dotnet-framework/README.md) |
 | **bisect** | finding the first bad version by testing the middle of the range, again and again | [35](../modules/35-production-debugging/README.md) |
+| **blocking** | one session waiting for a lock that another holds | [37](../modules/37-sql-performance/README.md) |
 | **blue/green deployment** | two installations side by side; traffic moves from one to the other in one step | [33](../modules/33-versioning-rollout/README.md) |
 | **boundary** | an input where behaviour changes (exactly 2 kg, exactly 50.00). Where most bugs hide | [11](../modules/11-testing/README.md) |
 | **bounded** | has a maximum size | [14](../modules/14-background-services/README.md) |
@@ -75,7 +77,9 @@ Generated from the "Key terms" tables of the module READMEs.
 | **cache-aside** | look in the cache first; on a miss load from the owner and keep the answer | [27](../modules/27-batching-caching-loaders/README.md) |
 | **cancellation token** | a "please stop" signal that you pass into async methods | [04](../modules/04-async-await/README.md) |
 | **captive dependency** | a short-lived object stuck inside a long-lived one | [07](../modules/07-dependency-injection/README.md) |
+| **change data capture (CDC)** | SQL Server recording the *old and new values* of every change, from the log | [38](../modules/38-across-databases/README.md) |
 | **change tracking** | EF remembering the original values of loaded entities so it can save only the differences | [10](../modules/10-efcore/README.md) |
+| **change tracking** | SQL Server recording *which rows* of a table changed since a version number | [38](../modules/38-across-databases/README.md) |
 | **`Channel<T>`** | an in-memory, thread-safe queue with async reading and writing | [14](../modules/14-background-services/README.md) |
 | **characterize** | describe what code DOES, bugs included, not what it should do | [34](../modules/34-legacy-code/README.md) |
 | **checkpoint** | saving how far a workflow has got after each step, so that another process can continue it | [26](../modules/26-state-machines-workflows/README.md) |
@@ -85,6 +89,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | **class** | a blueprint that bundles data (properties) with the methods that work on it | [01](../modules/01-syntax-refresh/README.md) |
 | **clock skew** | how far one device's clock is off from another's | [31](../modules/31-time-clocks-units/README.md) |
 | **closure** | a lambda that captures and remembers outside variables | [05](../modules/05-generics-delegates/README.md) |
+| **clustered index** | the table itself, stored sorted by its key (usually the primary key) | [37](../modules/37-sql-performance/README.md) |
 | **command** | a request to change something. A **query** asks for data without changing anything | [18](../modules/18-architecture/README.md) |
 | **compare-and-swap (CAS)** | "store the new value only if the old one is still there"; one indivisible step (`Interlocked.CompareExchange`) | [30](../modules/30-control-concurrency/README.md) |
 | **compensation** | an action that undoes a completed step of a saga, such as releasing reserved material | [25](../modules/25-messaging-consistency/README.md) |
@@ -106,8 +111,10 @@ Generated from the "Key terms" tables of the module READMEs.
 | **copy-on-write** | change data by building a changed copy and swapping one reference, never by editing in place | [30](../modules/30-control-concurrency/README.md) |
 | **correlation id** | one id shared by all log lines of one request, to find them together | [12](../modules/12-logging-observability/README.md) |
 | **counter / histogram** | a number that only goes up / a recorded spread of values | [12](../modules/12-logging-observability/README.md) |
+| **covering index** | an index that contains every column a query needs, so the table is not touched | [37](../modules/37-sql-performance/README.md) |
 | **CRC** | a checksum calculated from the data and sent with it, so the receiver can tell that bytes were damaged | [28](../modules/28-realtime-devices/README.md) |
 | **critical section** | code that only one thread may run at a time | [16](../modules/16-concurrency-channels/README.md) |
+| **CTE** | common table expression: a named query, `WITH name AS (...)`, usable in the statement that follows | [36](../modules/36-advanced-tsql/README.md) |
 | **cursor (paging)** | the bookmark an API hands you to ask for the next page of a long list | [23](../modules/23-apis-webhooks/README.md) |
 
 ## D
@@ -125,6 +132,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | **deadband** | the smallest change of a measured value that counts as a change | [28](../modules/28-realtime-devices/README.md) |
 | **deadlock** | two parties each waiting for what the other holds | [16](../modules/16-concurrency-channels/README.md) |
 | **deadlock** | threads waiting for each other in a circle; none can ever continue | [35](../modules/35-production-debugging/README.md) |
+| **deadlock** | two sessions each waiting for a lock the other holds; one is chosen as victim | [37](../modules/37-sql-performance/README.md) |
 | **decorator** | a wrapper with the same interface as the thing it wraps, adding something around it | [07](../modules/07-dependency-injection/README.md) |
 | **deduplication** | recognising a repeated message or request and dropping it | [24](../modules/24-resilience-idempotency/README.md) |
 | **defence in depth** | several independent layers of protection, so that one failure is not a disaster | [32](../modules/32-fail-safe-design/README.md) |
@@ -136,6 +144,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | **deployment** | putting a new version of the program into service | [20](../modules/20-deployment-containers/README.md) |
 | **`Dictionary<K, V>`** | a lookup table: give it a key, get the value back, like a phone book | [01](../modules/01-syntax-refresh/README.md) |
 | **dimension** | what a unit measures: mass, length, temperature | [31](../modules/31-time-clocks-units/README.md) |
+| **distributed transaction** | one transaction over several servers, coordinated by MSDTC with two-phase commit | [38](../modules/38-across-databases/README.md) |
 | **Dockerfile** | the recipe that builds an image | [20](../modules/20-deployment-containers/README.md) |
 | **domain** | the business problem the software is about, and the code that models it | [18](../modules/18-architecture/README.md) |
 | **domain event** | a record of something that happened: `WorkItemCompleted` | [18](../modules/18-architecture/README.md) |
@@ -158,12 +167,15 @@ Generated from the "Key terms" tables of the module READMEs.
 | **enum** | a named set of constants, e.g. `Priority.High` | [02](../modules/02-types-records-nullability/README.md) |
 | **environment variable** | a setting provided by the operating system or hosting platform | [08](../modules/08-configuration-options/README.md) |
 | **environment variable** | a named setting the operating system hands to a process | [20](../modules/20-deployment-containers/README.md) |
+| **escalation (promotion)** | `TransactionScope` turning a local transaction into a distributed one, for example when a second connection string joins | [38](../modules/38-across-databases/README.md) |
 | **event** | a notification that something happened, which other code can subscribe to | [05](../modules/05-generics-delegates/README.md) |
 | **eventual consistency** | copies of data may disagree for a short time, and are guaranteed to agree again once messages have arrived | [25](../modules/25-messaging-consistency/README.md) |
+| **eventual consistency** | copies that disagree for a while after a change, and then agree | [38](../modules/38-across-databases/README.md) |
 | **exactly-once** | the effect happens once: at-least-once delivery plus an idempotent receiver | [24](../modules/24-resilience-idempotency/README.md) |
 | **exception** | an error object that is *thrown*; it stops the current work until some code *catches* it | [01](../modules/01-syntax-refresh/README.md) |
 | **exception** | an object describing an error; throwing one stops normal flow | [06](../modules/06-exceptions-disposal/README.md) |
 | **exception filter (`when`)** | an extra condition on a `catch`; if false, the catch is skipped | [06](../modules/06-exceptions-disposal/README.md) |
+| **execution plan** | how SQL Server runs a query; *estimated* (before) or *actual* (after, with real counts) | [37](../modules/37-sql-performance/README.md) |
 | **expand / migrate / contract** | changing a database in three releases: add the new, move to it, remove the old | [33](../modules/33-versioning-rollout/README.md) |
 | **extract and override** | move a hard dependency (`DateTime.Now`, a database call) into a virtual method, then override it in a test subclass | [34](../modules/34-legacy-code/README.md) |
 
@@ -191,6 +203,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | Term | Meaning | Explained in |
 | --- | --- | --- |
 | **GAC** | Global Assembly Cache: a machine-wide folder of shared libraries on .NET Framework | [22](../modules/22-dotnet-framework/README.md) |
+| **gaps and islands** | the family of problems about runs of rows: periods of the same state, gaps in a sequence | [36](../modules/36-advanced-tsql/README.md) |
 | **garbage collector (GC)** | the runtime part that frees unused heap objects | [15](../modules/15-performance/README.md) |
 | **generic** | written with a type placeholder (`T`) that is filled in when used | [05](../modules/05-generics-delegates/README.md) |
 | **gMSA** | group managed service account: a Windows account for services whose password Active Directory manages and rotates | [29](../modules/29-windows-services-operations/README.md) |
@@ -239,17 +252,21 @@ Generated from the "Key terms" tables of the module READMEs.
 | **IIS** | Internet Information Services, the Windows web server that hosts .NET Framework web applications | [22](../modules/22-dotnet-framework/README.md) |
 | **`ILogger<T>`** | the logger you inject; `T` names the class the lines come from | [12](../modules/12-logging-observability/README.md) |
 | **immutable** | cannot be changed after it is created. To "change" it you make a new copy | [02](../modules/02-types-records-nullability/README.md) |
+| **implicit conversion** | SQL Server converting one type to another to compare them; on the column side it prevents seeks | [37](../modules/37-sql-performance/README.md) |
 | **incident** | a time when the system does not do its job for the people who depend on it | [35](../modules/35-production-debugging/README.md) |
 | **`Include`** | "also load this related data in the same query" | [10](../modules/10-efcore/README.md) |
 | **inbox** | a table of message ids already handled, written in the same transaction as the work, so a duplicate does nothing | [25](../modules/25-messaging-consistency/README.md) |
 | **incremental generator** | a generator built as a pipeline that caches unchanged steps | [17](../modules/17-source-generators/README.md) |
 | **index** | a lookup structure that makes searching a column fast. A **unique** index also forbids duplicates | [10](../modules/10-efcore/README.md) |
+| **index** | a sorted structure over some columns that lets SQL Server find rows without reading the table | [37](../modules/37-sql-performance/README.md) |
 | **inner exception** | the original error, kept inside a new, more meaningful one | [06](../modules/06-exceptions-disposal/README.md) |
+| **instance** | one installed SQL Server; it holds many databases | [38](../modules/38-across-databases/README.md) |
 | **interface** | a list of methods with no code: a promise about what something can do | [07](../modules/07-dependency-injection/README.md) |
 | **invalid time** | a local time that never happens: the hour skipped in spring | [31](../modules/31-time-clocks-units/README.md) |
 | **invalidation** | removing a cached answer at once because you know the real value changed | [27](../modules/27-batching-caching-loaders/README.md) |
 | **invariant** | a rule that must always hold, e.g. "the balance is never negative" | [16](../modules/16-concurrency-channels/README.md) |
 | **invariant** | a rule that must hold at all times | [18](../modules/18-architecture/README.md) |
+| **isolation level** | how much a transaction is protected from others' changes, and how much it waits | [37](../modules/37-sql-performance/README.md) |
 | **issuer / audience** | who created the token / which API it is meant for | [19](../modules/19-security-auth/README.md) |
 
 ## J
@@ -267,6 +284,7 @@ Generated from the "Key terms" tables of the module READMEs.
 
 | Term | Meaning | Explained in |
 | --- | --- | --- |
+| **key lookup** | for each row found in an index, a trip back to the table for the missing columns | [37](../modules/37-sql-performance/README.md) |
 | **keyed service** | a registration with a name, so there can be several for one interface | [07](../modules/07-dependency-injection/README.md) |
 | **keyset paging** | reading a table in pages by asking for the rows after the last key you saw, instead of skipping N rows | [27](../modules/27-batching-caching-loaders/README.md) |
 | **kill switch** | a flag that switches a feature off everywhere at once | [33](../modules/33-versioning-rollout/README.md) |
@@ -275,6 +293,7 @@ Generated from the "Key terms" tables of the module READMEs.
 
 | Term | Meaning | Explained in |
 | --- | --- | --- |
+| **`LAG` / `LEAD`** | the value from the previous / next row of the partition | [36](../modules/36-advanced-tsql/README.md) |
 | **lambda** | a small inline function: `x => x * 2` | [03](../modules/03-linq/README.md) |
 | **lambda** | a function written inline: `x => x + 1` | [05](../modules/05-generics-delegates/README.md) |
 | **last will** | an MQTT message the broker publishes for a device that disappeared without saying goodbye | [28](../modules/28-realtime-devices/README.md) |
@@ -282,14 +301,19 @@ Generated from the "Key terms" tables of the module READMEs.
 | **lease** | a claim on a row that expires by itself, so a worker that dies cannot block it for ever | [26](../modules/26-state-machines-workflows/README.md) |
 | **left join** | like `Join`, but keeps the left item even when there is no match | [03](../modules/03-linq/README.md) |
 | **legacy code** | code without tests (Feathers), whatever its age | [34](../modules/34-legacy-code/README.md) |
+| **linked server** | a connection from one SQL Server to another, used with four-part names or `OPENQUERY` | [38](../modules/38-across-databases/README.md) |
 | **liveness / readiness** | "restart me?" / "send me traffic?" | [20](../modules/20-deployment-containers/README.md) |
 | **load balancer** | distributes incoming requests over the running copies | [20](../modules/20-deployment-containers/README.md) |
 | **loader** | an object that collects single lookups and fetches them together in one round trip | [27](../modules/27-batching-caching-loaders/README.md) |
 | **local time** | the time on the plant's clocks; differs from UTC by an offset that changes twice a year | [31](../modules/31-time-clocks-units/README.md) |
+| **local transaction** | a transaction inside one instance, even across its databases; cheap | [38](../modules/38-across-databases/README.md) |
 | **LocalDB** | a tiny SQL Server for developers on Windows that needs no setup | [21](../modules/21-sql-server/README.md) |
+| **lock** | a session's claim on a row, page or table; others who need it incompatibly must wait | [37](../modules/37-sql-performance/README.md) |
+| **lock escalation** | SQL Server replacing many row locks with one table lock, at about 5,000 locks | [37](../modules/37-sql-performance/README.md) |
 | **lock ordering** | everybody takes several locks in the same agreed order, so a deadlock circle cannot form | [30](../modules/30-control-concurrency/README.md) |
 | **log level** | how serious a line is: Information, Warning, Error, ... | [12](../modules/12-logging-observability/README.md) |
 | **`[LoggerMessage]`** | an attribute that makes the compiler generate a fast logging method | [12](../modules/12-logging-observability/README.md) |
+| **logical reads** | pages a query read (from memory or disk); the measure to compare | [37](../modules/37-sql-performance/README.md) |
 | **LTS** | long-term support: a release that receives fixes for years | [Start here](START-HERE.md) |
 
 ## M
@@ -310,6 +334,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | **model binding** | ASP.NET Core filling your method's parameters from the route, query string, body and DI | [09](../modules/09-minimal-apis-middleware/README.md) |
 | **monotonic clock** | a clock that only moves forward and is never adjusted: `Stopwatch` | [31](../modules/31-time-clocks-units/README.md) |
 | **MQTT** | a light publish/subscribe protocol: devices publish to topics on a broker | [28](../modules/28-realtime-devices/README.md) |
+| **MSDTC** | Microsoft Distributed Transaction Coordinator, the Windows service that runs distributed transactions | [38](../modules/38-across-databases/README.md) |
 | **mutant** | a deliberately broken copy of the code. Good tests "kill" it, meaning at least one test fails | [11](../modules/11-testing/README.md) |
 | **mutex** | "mutual exclusion": a lock | [16](../modules/16-concurrency-channels/README.md) |
 
@@ -328,6 +353,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | **.NET Framework** | the original, Windows-only .NET (last version 4.8.1); also called full framework | [22](../modules/22-dotnet-framework/README.md) |
 | **.NET Standard** | a list of APIs that both .NET Framework and modern .NET provide; a library built for it runs on both | [22](../modules/22-dotnet-framework/README.md) |
 | **`netstandard2.0`** | the older target a generator project must use so every compiler host can load it | [17](../modules/17-source-generators/README.md) |
+| **nonclustered index** | a separate sorted copy of some columns, pointing back to the table | [37](../modules/37-sql-performance/README.md) |
 | **NuGet** | the package system for .NET libraries | [Start here](START-HERE.md) |
 | **`null`** | "no value here". Using it as if it were a value crashes, so C# makes you check | [01](../modules/01-syntax-refresh/README.md) |
 | **nullable (`T?`)** | "a `T`, or nothing". The compiler makes you handle the "nothing" case | [02](../modules/02-types-records-nullability/README.md) |
@@ -347,6 +373,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | **orchestrator** | software that runs and supervises containers, e.g. Kubernetes | [20](../modules/20-deployment-containers/README.md) |
 | **`OrderBy` / `ThenBy`** | sort, and break ties | [03](../modules/03-linq/README.md) |
 | **outbox** | a table of messages to send, written in the same transaction as the business change and published later by a relay | [25](../modules/25-messaging-consistency/README.md) |
+| **`OVER (...)`** | the part that defines the window: `PARTITION BY` (which rows belong together) and `ORDER BY` (in which order) | [36](../modules/36-advanced-tsql/README.md) |
 | **overrun** | a round that is still running when the next one is due | [30](../modules/30-control-concurrency/README.md) |
 | **owner (actor)** | the one loop that is allowed to use a resource; everybody else sends it messages | [30](../modules/30-control-concurrency/README.md) |
 
@@ -354,10 +381,12 @@ Generated from the "Key terms" tables of the module READMEs.
 
 | Term | Meaning | Explained in |
 | --- | --- | --- |
+| **page** | the 8 KB unit in which SQL Server stores and reads data | [37](../modules/37-sql-performance/README.md) |
 | **paging** | returning a long list in pieces, one request per piece | [23](../modules/23-apis-webhooks/README.md) |
 | **parallel run (shadow)** | send each request to old and new, use the old answer, and compare | [34](../modules/34-legacy-code/README.md) |
 | **parameter (SQL)** | a named placeholder in SQL (`@id`) whose value is sent separately, as data | [21](../modules/21-sql-server/README.md) |
 | **`partial`** | a class or method whose parts can live in several files, some of them generated | [17](../modules/17-source-generators/README.md) |
+| **partition** | in a window: the rows that belong together, such as all readings of one machine | [36](../modules/36-advanced-tsql/README.md) |
 | **pattern** | a shape to test a value against: a type, a comparison, a property, a list layout | [02](../modules/02-types-records-nullability/README.md) |
 | **PBKDF2** | a slow, password-grade hash function built into .NET | [19](../modules/19-security-auth/README.md) |
 | **percentile (p50, p99)** | the value below which 50 % (or 99 %) of the measurements fall | [35](../modules/35-production-debugging/README.md) |
@@ -385,6 +414,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | Term | Meaning | Explained in |
 | --- | --- | --- |
 | **quality** | how far a value can be trusted: Good, Uncertain or Bad | [31](../modules/31-time-clocks-units/README.md) |
+| **Query Store** | a built-in record of every query's plans and run times, kept in the database | [37](../modules/37-sql-performance/README.md) |
 
 ## R
 
@@ -394,10 +424,14 @@ Generated from the "Key terms" tables of the module READMEs.
 | **rate-of-change limit** | the largest change one entry may make, so a typo cannot jump a value | [32](../modules/32-fail-safe-design/README.md) |
 | **raw counts** | the integer an analog input card reports, before it is turned into units | [31](../modules/31-time-clocks-units/README.md) |
 | **raw SQL** | SQL you write yourself and hand to EF Core instead of LINQ | [21](../modules/21-sql-server/README.md) |
+| **read your own writes** | the guarantee that a user sees their own change right after making it | [38](../modules/38-across-databases/README.md) |
 | **read-back (write verification)** | reading a value after writing it, to see what the machine really holds | [32](../modules/32-fail-safe-design/README.md) |
+| **readable secondary** | a copy of the database on another server (availability group) that accepts reads, a little behind | [38](../modules/38-across-databases/README.md) |
 | **`ReadOnlySpan<T>`** | the same, but read-only. A `string` converts to `ReadOnlySpan<char>` for free | [15](../modules/15-performance/README.md) |
 | **reconciliation** | a scheduled job that compares two systems and repairs or reports the differences that messaging missed | [25](../modules/25-messaging-consistency/README.md) |
+| **reconciliation** | comparing two systems' data to find and fix the differences | [38](../modules/38-across-databases/README.md) |
 | **record** | a type for data; equality compares the values inside | [02](../modules/02-types-records-nullability/README.md) |
+| **recursive CTE** | a CTE that refers to itself, used to walk trees and chains | [36](../modules/36-advanced-tsql/README.md) |
 | **redact** | to remove the secret parts of a text before it is logged or shown | [29](../modules/29-windows-services-operations/README.md) |
 | **reflection** | inspecting types while the program runs: flexible, slow | [17](../modules/17-source-generators/README.md) |
 | **register** | tell the container "for this type, use that class, with this lifetime" | [07](../modules/07-dependency-injection/README.md) |
@@ -420,6 +454,8 @@ Generated from the "Key terms" tables of the module READMEs.
 | **round trip** | one request to another system and its answer; the unit that usually costs the time | [27](../modules/27-batching-caching-loaders/README.md) |
 | **route** | the path pattern, e.g. `/todos/{id:int}`. `{id:int}` captures a number from the URL | [09](../modules/09-minimal-apis-middleware/README.md) |
 | **route group** | several endpoints sharing a path prefix and settings | [09](../modules/09-minimal-apis-middleware/README.md) |
+| **`ROW_NUMBER()`** | numbers the rows of each partition 1, 2, 3, in the window's order | [36](../modules/36-advanced-tsql/README.md) |
+| **running total** | a sum of everything up to and including this row: `SUM(...) OVER (ORDER BY ...)` | [36](../modules/36-advanced-tsql/README.md) |
 | **runtime** | the engine that executes the compiled program; also "at run time" = while the program runs | [Start here](START-HERE.md) |
 
 ## S
@@ -429,6 +465,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | **safe state** | the state a machine should be left in when control is lost; decided per machine | [32](../modules/32-fail-safe-design/README.md) |
 | **saga** | a business process across several systems, done as steps that each have an undo instead of one big transaction | [25](../modules/25-messaging-consistency/README.md) |
 | **salt** | random data mixed in before hashing | [19](../modules/19-security-auth/README.md) |
+| **sargable** | a condition an index can be used for: the column stands alone, not inside a function | [37](../modules/37-sql-performance/README.md) |
 | **scan / period** | one round of a timing loop / the time between the starts of two rounds | [30](../modules/30-control-concurrency/README.md) |
 | **scope** | extra fields attached to every log line written inside a block | [12](../modules/12-logging-observability/README.md) |
 | **scope** | a short-lived DI container for one unit of work | [14](../modules/14-background-services/README.md) |
@@ -437,6 +474,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | **seam** | a place where you can change what code does without editing it there, for example a virtual method a test can override | [34](../modules/34-legacy-code/README.md) |
 | **secret** | a setting that must not be in the repository: passwords, API keys | [08](../modules/08-configuration-options/README.md) |
 | **section** | a branch of the settings tree, e.g. everything under `Smtp` | [08](../modules/08-configuration-options/README.md) |
+| **seek / scan** | jump straight to the wanted rows / read everything from start to end | [37](../modules/37-sql-performance/README.md) |
 | **`Select`** | turn each item into something else (map) | [03](../modules/03-linq/README.md) |
 | **select before operate (SBO)** | a two-step command: select a device, then operate it within a time limit | [32](../modules/32-fail-safe-design/README.md) |
 | **`SelectMany`** | each item contains a list; join all those lists into one flat sequence | [03](../modules/03-linq/README.md) |
@@ -447,6 +485,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | **sequence number** | a counter the sender attaches to its messages so the receiver can tell new from old | [24](../modules/24-resilience-idempotency/README.md) |
 | **service account** | the Windows identity a service runs as; it decides what the service may touch | [29](../modules/29-windows-services-operations/README.md) |
 | **Service Control Manager (SCM)** | the part of Windows that starts, stops and watches services | [29](../modules/29-windows-services-operations/README.md) |
+| **set-based** | one statement that works on all the rows at once; the opposite of a loop that handles one row per round trip | [36](../modules/36-advanced-tsql/README.md) |
 | **setpoint** | the target value you send to a controller: a temperature, a speed, a pressure | [32](../modules/32-fail-safe-design/README.md) |
 | **shared state** | data that more than one thread can reach | [16](../modules/16-concurrency-channels/README.md) |
 | **SignalR** | the .NET library for pushing messages from a server to connected browsers and programs | [28](../modules/28-realtime-devices/README.md) |
@@ -455,6 +494,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | **singleton** | one shared object for the whole application | [07](../modules/07-dependency-injection/README.md) |
 | **slice** | a smaller window into the same memory: `span[2..5]` | [15](../modules/15-performance/README.md) |
 | **snapshot** | a frozen copy of values that nobody changes after it is built, so anyone can read it without a lock | [30](../modules/30-control-concurrency/README.md) |
+| **snapshot isolation** | reading the last committed version of rows, from a version store, without waiting | [37](../modules/37-sql-performance/README.md) |
 | **soft real time** | missing a deadline now and then is tolerated, if it is noticed (a PC that polls a PLC) | [30](../modules/30-control-concurrency/README.md) |
 | **solution** | a list of projects that belong together | [Start here](START-HERE.md) |
 | **source generator** | code that runs in the compiler and adds source files to your project | [17](../modules/17-source-generators/README.md) |
@@ -475,6 +515,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | **store and forward** | keep data locally first, send it when the link allows, delete it after the receiver confirmed | [28](../modules/28-realtime-devices/README.md) |
 | **stored procedure** | a named piece of SQL saved in the database and called like a function | [21](../modules/21-sql-server/README.md) |
 | **strangler fig** | put a router in front; move operations from old to new one by one until the old system gets nothing | [34](../modules/34-legacy-code/README.md) |
+| **strong consistency** | every reader sees every committed write immediately | [38](../modules/38-across-databases/README.md) |
 | **structured logging** | logs stored as fields you can query, not just text | [12](../modules/12-logging-observability/README.md) |
 | **subscribe / publish** | register interest in an event / announce that it happened | [05](../modules/05-generics-delegates/README.md) |
 | **supervisor** | code that starts loops, restarts one that crashes, and stops them all | [30](../modules/30-control-concurrency/README.md) |
@@ -482,6 +523,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | **symbol** | what a name means: a type, a method, a field | [17](../modules/17-source-generators/README.md) |
 | **synchronization context** | an object that decides on which thread the code after an `await` continues | [22](../modules/22-dotnet-framework/README.md) |
 | **synchronous** | do one thing, wait until it is finished, then do the next | [04](../modules/04-async-await/README.md) |
+| **synonym** | a local name (`dbo.ErpStock`) for an object somewhere else; the SQL stays the same in every environment | [38](../modules/38-across-databases/README.md) |
 | **syntax tree / syntax node** | your code's text as a tree / one piece of it | [17](../modules/17-source-generators/README.md) |
 | **system of record** | the one system that owns a piece of data; every other copy follows it | [25](../modules/25-messaging-consistency/README.md) |
 
@@ -491,17 +533,20 @@ Generated from the "Key terms" tables of the module READMEs.
 | --- | --- | --- |
 | **T-SQL** | SQL Server's own dialect of SQL | [21](../modules/21-sql-server/README.md) |
 | **table / row / column** | spreadsheet / one line in it / one field | [10](../modules/10-efcore/README.md) |
+| **table-valued parameter (TVP)** | a parameter that is a whole table, of a type created with `CREATE TYPE ... AS TABLE` | [36](../modules/36-advanced-tsql/README.md) |
 | **tag** | a label on a measurement, like `status=ok` | [12](../modules/12-logging-observability/README.md) |
 | **target framework** | the runtime a project is compiled for, such as `net48` or `net10.0` | [22](../modules/22-dotnet-framework/README.md) |
 | **`Task` / `Task<T>`** | a receipt for work in progress; `Task<T>` will carry a result of type `T` | [04](../modules/04-async-await/README.md) |
 | **`Task.WhenAll`** | a task that finishes when **all** the given tasks have finished | [04](../modules/04-async-await/README.md) |
 | **`Task.WhenAny`** | a task that finishes when **the first** of the given tasks finishes | [04](../modules/04-async-await/README.md) |
+| **temporal table** | a table for which SQL Server keeps the history of every row automatically | [36](../modules/36-advanced-tsql/README.md) |
 | **test** | code that runs other code and checks the result | [11](../modules/11-testing/README.md) |
 | **thread** | a worker inside the process that executes code. Threads are limited, so do not make them wait idly | [04](../modules/04-async-await/README.md) |
 | **thread** | one independent line of execution; a process has many | [16](../modules/16-concurrency-channels/README.md) |
 | **thread** | one line of execution; a process has many, and they run at the same time on different cores | [30](../modules/30-control-concurrency/README.md) |
 | **thread pool** | a shared set of threads that .NET uses for tasks, timers and `await` continuations | [30](../modules/30-control-concurrency/README.md) |
 | **thread-safe** | correct even when called from many threads at once | [16](../modules/16-concurrency-channels/README.md) |
+| **three-part name** | `database.schema.table`: a table in another database of the same instance | [38](../modules/38-across-databases/README.md) |
 | **`throw`** | raise an exception | [06](../modules/06-exceptions-disposal/README.md) |
 | **time synchronization (NTP, PTP)** | setting computers' clocks from a time server; NTP to milliseconds, PTP (IEEE 1588) to microseconds | [31](../modules/31-time-clocks-units/README.md) |
 | **time to live (TTL)** | how long a cached answer may be used before it must be loaded again | [27](../modules/27-batching-caching-loaders/README.md) |
@@ -535,6 +580,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | **unit test** | a small automated check of one piece of code | [Start here](START-HERE.md) |
 | **upgrade chain** | small steps that each lift a message one version up: v1 to v2, v2 to v3 | [33](../modules/33-versioning-rollout/README.md) |
 | **upsert** | insert the row, or update it if it already exists | [24](../modules/24-resilience-idempotency/README.md) |
+| **upsert** | update the row if it exists, insert it if it does not | [36](../modules/36-advanced-tsql/README.md) |
 | **`using`** | calls `Dispose()` for you at the end of the block | [06](../modules/06-exceptions-disposal/README.md) |
 | **UTC** | Coordinated Universal Time; the one time scale with no daylight saving, used for storing and exchanging times | [31](../modules/31-time-clocks-units/README.md) |
 
@@ -558,6 +604,7 @@ Generated from the "Key terms" tables of the module READMEs.
 | **webhook** | an HTTP call another system makes to *you* when something happens | [19](../modules/19-security-auth/README.md) |
 | **webhook signature** | an HMAC of timestamp and body in a header, proving who sent a webhook | [23](../modules/23-apis-webhooks/README.md) |
 | **`Where`** | keep only the items that pass a test (filter) | [03](../modules/03-linq/README.md) |
+| **window function** | a function that computes a value for each row from a set of related rows (its window), without merging them | [36](../modules/36-advanced-tsql/README.md) |
 | **`with`** | makes a copy of a record with a few fields replaced | [02](../modules/02-types-records-nullability/README.md) |
 | **Windows service** | a program that Windows starts at boot and runs in the background without a logged-in user | [29](../modules/29-windows-services-operations/README.md) |
 | **workflow** | a fixed list of steps that belong together and may take minutes or days to finish | [26](../modules/26-state-machines-workflows/README.md) |
