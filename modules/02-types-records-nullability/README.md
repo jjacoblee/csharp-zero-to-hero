@@ -2,6 +2,28 @@
 
 **Level:** refresher → intermediate · **Time:** 2 hours · **Prerequisites:** 01
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** At 2 a.m. the label printing service stops with a `NullReferenceException` in
+`PrintJob.Build`. The order had no customer row yet, because the ERP sync was ten minutes behind.
+The null travelled through four methods before anything touched it.
+
+**What goes wrong.** In old C# any reference can be null, and nothing tells you which ones are meant
+to be. So people add `if (x != null)` everywhere, or nowhere. Money kept in a `double` drifts by a
+cent. A status kept in a string arrives as `"Relased"`.
+
+**The solved pattern.** **Make the type say what is allowed.** Nullable reference types mark what
+may be missing, so the compiler warns you in the editor instead of the printer stopping at night.
+Records give values that cannot change halfway through a job. `decimal` holds money exactly. Pattern
+matching makes you handle every shape. Exercises 1 and 6 build records, 3 is pattern matching, 4 and
+5 handle missing values, and 7 is the flags enum that PLC status words use too.
+
+**Interview version:** "What is the difference between a struct and a class?"
+**Job version:** design your types so a missing customer is a warning on your screen, not a stopped
+printer at 2 a.m.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

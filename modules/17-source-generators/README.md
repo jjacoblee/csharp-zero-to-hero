@@ -2,6 +2,27 @@
 
 **Level:** expert · **Time:** 3 hours · **Prerequisites:** 05, 11, 15
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** 400 tag definitions exist twice: in the PLC export, and in a C# file that someone
+typed by hand. Every month a tag is added to one and not the other, and the screen shows a blank
+where a value should be.
+
+**What goes wrong.** Two copies of the same list drift apart. Code that looks names up by reflection
+at runtime is slow and fails late, on the plant floor, instead of in your build.
+
+**The solved pattern.** **Generate code from the one source of truth, at build time.** A source
+generator is a small program the compiler runs while it builds yours. It reads the source of truth
+and writes the repetitive C# for you, so a missing or misspelled name is a build error. The JSON
+serializer, logging and regular expressions in .NET all use generators this way. The exercise builds
+one for enums, the same idea at a size you can read in one sitting.
+
+**Interview version:** "What is reflection, and when would you use it?"
+**Job version:** a build that fails when the tag list and the code disagree, before anything reaches
+the plant.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

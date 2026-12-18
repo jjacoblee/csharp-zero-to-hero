@@ -2,6 +2,28 @@
 
 **Level:** intermediate · **Time:** 2–3 hours · **Prerequisites:** 01–03
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The HMI screen reads 40 tags from the gateway every refresh. Each read takes 50
+ms. The screen freezes for two seconds each time, and operators click buttons twice.
+
+**What goes wrong.** The reads block the screen's thread. Someone "fixes" it with `.Result` inside
+an async method, and now it deadlocks about once a day. Someone else starts all 40 reads at once
+with no limit, and the gateway starts dropping connections. One read never answers, and the screen
+waits for it forever.
+
+**The solved pattern.** **Async all the way down, with limits.** Start independent reads together
+and wait for all of them, but never more than a fixed number at a time. Give every call a timeout
+and a way to cancel. Never block on a task. This is how every responsive screen and every web server
+in .NET is written. Exercise 1 waits for many tasks, 2 adds a timeout, 3 retries, 4 limits how many
+run at once, 5 reads page after page, and 6 takes the first answer that works.
+
+**Interview version:** "Explain how the event loop works."
+**Job version:** read 40 tags, at most 8 at a time, each with a two-second timeout, without freezing
+the screen.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

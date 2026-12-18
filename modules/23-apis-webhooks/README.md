@@ -7,6 +7,27 @@
 > API**, or somebody **calls your webhook**. This module teaches both ends of both patterns, in
 > code that compiles as C# 7.3 and runs on .NET Framework 4.8 and on .NET 10.
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The ERP calls your service when an order changes, and you call the ERP back to
+confirm. One day someone outside starts sending "order cancelled" requests to your public endpoint.
+
+**What goes wrong.** Everything returns `200 OK`, even failures. A retried `POST` creates the order
+twice. The client reads only the first page of 500 orders and calls it done. The webhook endpoint
+believes any request that has the right shape.
+
+**The solved pattern.** **Speak HTTP properly, read to the end, and check who sent it.** Status
+codes and headers mean what the standard says. Lists are read page by page until the last one. Every
+webhook carries an HMAC signature made with a shared secret, checked before anything else, and the
+sender tries again later when delivery fails. Stripe, GitHub and Shopify all sign their webhooks
+this way. Exercises 1 to 3 call an API, 4 signs and checks, 5 receives a webhook, and 6 sends one.
+
+**Interview version:** "What is the difference between `PUT` and `PATCH`?"
+**Job version:** act only on messages the ERP really sent, and read all 500 orders, not the first
+50.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

@@ -9,6 +9,26 @@
 > how to move what they say without losing it (**report by exception**, **store and forward**),
 > and how to push it to screens (**SignalR**). All of it in plain C# that runs on .NET Framework.
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The line network goes down for 20 minutes during a switch replacement. When it
+comes back, 20 minutes of temperature readings are missing, on the batch the customer audits.
+
+**What goes wrong.** The collector sends each reading as it is measured, and if the send fails, the
+reading is gone. Every value is sent every second even when nothing changed, so the network is busy
+for no reason. When a device dies, the screen keeps showing its last value as if it were live.
+
+**The solved pattern.** **Buffer locally, send changes, and know who is alive.** Store-and-forward
+keeps readings in a local store until the server confirms them. Report-by-exception sends a value
+only when it moves past a deadband. A heartbeat marks a quiet device as stale. MQTT, OPC UA and
+every historian are built on these ideas. Exercise 1 routes MQTT topics, 2 and 3 talk Modbus, 4 is
+report-by-exception, 5 store-and-forward, 6 pushes to screens, and 7 watches device health.
+
+**Interview version:** "Design a pub/sub system."
+**Job version:** the network drops for 20 minutes, and not one reading is lost.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

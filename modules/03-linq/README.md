@@ -2,6 +2,27 @@
 
 **Level:** refresher → intermediate · **Time:** 2 hours · **Prerequisites:** 01, 02
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The quality supervisor wants scrap by shift and by line for last month: 50,000
+rows from the inspection table, in a spreadsheet by Monday.
+
+**What goes wrong.** Version one is three nested loops and a dictionary of dictionaries, 80 lines
+with an off-by-one at the shift boundary. Version two is a neat LINQ query that quietly runs twice,
+because `Count()` and the `foreach` each run it again from the start, against the database.
+
+**The solved pattern.** **Describe the result, not the loops.** `Where`, `GroupBy`, `Select` and the
+aggregates say what you want in a few lines that a reviewer can check. Know that a query is a recipe
+that runs only when you ask for the results, so you decide when it runs and how often. The same
+operators work on lists in memory and, through Entity Framework, become SQL. Exercises 3 and 6 group
+and total, 4 finds what is missing, and 7 is the sliding window behind every trend line.
+
+**Interview version:** "Find the top K most frequent items using a heap."
+**Job version:** `GroupBy(...).OrderByDescending(...).Take(10)`, and knowing exactly when and where
+it runs.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

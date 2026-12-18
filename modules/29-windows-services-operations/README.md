@@ -9,6 +9,28 @@
 > everything around the code that makes it a **service**. It is the last module of the
 > integration track, and it gives the poller of module 26 its home.
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The collector must start when the server boots, keep running for months with
+nobody logged in, and stop cleanly when IT patches the server on Tuesday night.
+
+**What goes wrong.** It runs as a console app in Task Scheduler, so nobody knows when it dies. The
+database password sits in `app.config`, in plain text. Each plant has a slightly different copy.
+When it is slow, nobody can follow a request from the HMI through to the database.
+
+**The solved pattern.** **A real service with a loop, layered settings, secrets by reference, one
+trace id, and honest health.** A Windows service (or `BackgroundService`) starts at boot and stops
+on request. Settings stack from defaults to plant to machine. Secrets come from the server's store
+and are never logged. A W3C trace id travels with every call. A health check reports whether it is
+working, not only whether it is running. Exercises 1 and 2 build the loop and the host, 3 the
+settings, 4 the secrets, 5 and 6 the trace id, and 7 the health check.
+
+**Interview version:** "What is the difference between a process and a thread?"
+**Job version:** a service that survives a power cut, a patch night and an audit of where its
+passwords live.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

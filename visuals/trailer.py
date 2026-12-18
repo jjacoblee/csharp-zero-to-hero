@@ -13,6 +13,7 @@ TRACKS = [
     ("Real services", GREEN, ["10 EF Core", "21 SQL Server", "11 Testing", "12 Observability", "13 HTTP resilience", "14 Background work"]),
     ("Expert", PURPLE, ["15 Performance", "16 Concurrency", "17 Source generators", "18 Architecture", "19 Security", "20 Deployment"]),
     ("Integration", ORANGE, ["22 .NET Framework", "23 APIs and webhooks", "24 Idempotency", "25 Messaging", "26 Durable workflows", "27 Batching and caching", "28 Devices", "29 Windows services"]),
+    ("Plant floor", YELLOW, ["30 Control threads", "31 Time and units", "32 Fail-safe design", "33 Rollout and rollback", "34 Legacy code", "35 Production debugging"]),
 ]
 
 
@@ -67,8 +68,8 @@ class Banner(Scene):
         mark = logo(1.0).move_to([-5.55, 0, 0])
         title = Text("C# zero to hero", font=SANS, font_size=56, color=FG, weight=BOLD)
         tag = sans("Learn modern C# and .NET by doing, from your first line to senior topics", 21, DIM)
-        chips = VGroup(chip("29 modules", BLUE), chip("160+ exercises", TEAL), chip("380 animations", GREEN),
-                       chip("1,100+ tests", PURPLE), chip(".NET 10 and .NET Framework 4.8", ORANGE)).arrange(RIGHT, buff=0.16)
+        chips = VGroup(chip("35 modules", BLUE), chip("190+ exercises", TEAL), chip("470 animations", GREEN),
+                       chip("1,500+ tests", PURPLE), chip(".NET 10 and .NET Framework 4.8", ORANGE)).arrange(RIGHT, buff=0.16)
         for part in (tag, chips):
             if part.width > 8.1:
                 part.scale_to_fit_width(8.1)
@@ -203,16 +204,16 @@ class Trailer(Scene):
             label_ = sans(name, 18, color, BOLD)
             chips = VGroup(*[chip(m, color, 13) for m in mods]).arrange(RIGHT, buff=0.1)
             rows_.add(VGroup(label_, chips))
-        y = 2.0
+        y = 2.2
         for r in rows_:
             r[0].move_to([-6.6, y, 0], aligned_edge=LEFT)
             r[1].next_to(r[0], DOWN, buff=0.12).align_to(r[0], LEFT)
             if r[1].width > 13.2:
                 r[1].scale_to_fit_width(13.2).align_to(r[0], LEFT)
-            y -= 1.06
+            y -= 0.9
         for r in rows_:
             self.play(FadeIn(r[0], shift=RIGHT * 0.2), LaggedStart(*[FadeIn(c, scale=0.8) for c in r[1]], lag_ratio=0.12), run_time=0.75)
-        self.caption("29 modules. Each one: plain-words explanation, examples, exercises, explained solutions.")
+        self.caption("35 modules. Each one: plain-words explanation, examples, exercises, explained solutions.")
         self.wait(2.0)
         self.keep_rows = rows_
         self.play(*[FadeOut(m) for m in self.mobjects if m not in (rows_[4][0], *rows_[4][1])], run_time=0.4)
@@ -243,7 +244,7 @@ class Trailer(Scene):
 
     # 6 ------------------------------------------------------------------------------------------
     def numbers(self):
-        stats = [("29", "modules", BLUE), ("160+", "exercises", TEAL), ("380", "animations", GREEN), ("1,100+", "tests", PURPLE)]
+        stats = [("35", "modules", BLUE), ("190+", "exercises", TEAL), ("470", "animations", GREEN), ("1,500+", "tests", PURPLE)]
         tiles = VGroup()
         for n, w, c in stats:
             num = Text(n, font=SANS, font_size=64, color=c, weight=BOLD)

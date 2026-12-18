@@ -2,6 +2,28 @@
 
 **Level:** intermediate · **Time:** 2 hours · **Prerequisites:** 01–03
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The tag reader has `ReadIntTag`, `ReadFloatTag` and `ReadBoolTag`: the same read,
+convert, check and log code, three times. Last month's fix went into two of the three.
+
+**What goes wrong.** Copy-paste drifts. And the alarm screen subscribes to `TagChanged` every time
+it opens but never unsubscribes. After a shift of opening and closing it, every change is handled 30
+times and memory climbs until the PC is restarted.
+
+**The solved pattern.** **Write it once, and pass the part that differs.** Generics let one method
+work for every type (`Read<T>`). Delegates pass behaviour in as a value (`Func<string, T> parse`).
+Events are a subscription you must undo, like a callback you register with a driver. Exercise 1 is a
+generic cache, 2 does maths on any number type, 3 passes functions around, 4 is an event bus you can
+leave, and 5 parses any type with one method.
+
+**Interview version:** "Implement an LRU cache." Exercise 1 does exactly that, because it is the
+clearest way to learn generics.
+**Job version:** you use the cache that ships with .NET (module 27), and you spend generics on one
+tag reader that replaces three.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 
