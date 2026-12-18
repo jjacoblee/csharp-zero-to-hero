@@ -6,6 +6,27 @@
 > it was added later. Module 10 taught EF Core on a toy database inside the test process. This
 > module talks to a real **Microsoft SQL Server**, in the three ways you will meet at work.
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** Placing an order writes the header, then the lines, then reserves the stock. The
+network blips after the header. Now there is an order with no lines, and a planner releases it.
+
+**What goes wrong.** There is no transaction, so half the work is saved. The SQL is built by gluing
+strings, so a customer called O'Brien breaks it (and a curious user can do worse). Loading 50,000
+rows one `INSERT` at a time takes ten minutes.
+
+**The solved pattern.** **Parameters always, transactions for all-or-nothing, bulk for big loads.**
+Every value goes in as a parameter. Work that must happen together runs in one transaction that
+commits or rolls back as a whole. Stored procedures keep logic the database team owns. `SqlBulkCopy`
+loads thousands of rows in one trip. Dapper and Entity Framework sit on top of the same rules.
+Exercise 4 is the order transaction, 3 the parameters, 6 the bulk load, and 7 to 9 the same jobs
+with Dapper and EF Core.
+
+**Interview version:** "Write a query that finds the second-highest salary."
+**Job version:** an order that is either fully saved or not saved at all, whatever the network does.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

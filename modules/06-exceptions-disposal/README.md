@@ -2,6 +2,27 @@
 
 **Level:** intermediate · **Time:** 1.5 hours · **Prerequisites:** 01–05
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** After the collector crashes, COM3 stays "in use" until someone reboots the PC.
+The log is full of `catch (Exception) { }` around every call, so yesterday's real error is gone.
+
+**What goes wrong.** The port is closed only on the happy path, so any exception leaves it open.
+Catch-all blocks swallow real bugs. And exceptions are used for "this barcode is not valid", which
+happens 200 times a shift and makes the log useless.
+
+**The solved pattern.** **Release on every path, and separate expected failures from bugs.** `using`
+closes a port, file or connection however the block ends. A failure you expect, like bad input, is a
+normal return value (a `Result`). Exceptions are for bugs and broken environments, and they are
+caught in one place at the top, logged with their details. Exercises 1 and 2 build `Result`, 3 and 4
+clean up resources, and 5 falls back without hiding what went wrong.
+
+**Interview version:** "What is the difference between `finally` and `Dispose`?"
+**Job version:** a port that is free the moment the program stops, and a log where the one real
+error is not buried under 200 expected ones.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

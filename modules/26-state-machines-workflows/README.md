@@ -9,6 +9,28 @@
 > survives crashes, built from a table, a loop and the ideas of modules 24 and 25. No framework,
 > no extra server, and it runs on .NET Framework.
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** A three-hour curing batch is half done when the server reboots for Windows
+updates. The program kept the batch's progress in memory.
+
+**What goes wrong.** After the restart the program has no idea where it was. It either starts the
+batch again (the first step runs twice and adds a second dose) or forgets it (the parts stay in the
+oven). Status values live in strings, and any screen can set any status.
+
+**The solved pattern.** **Allowed moves in a table, progress in the database, timers as rows.** A
+state machine lists which status can follow which, and under what condition. Each step records that
+it finished, so a restart resumes at the next step. "Wait 30 minutes" is a row with a due time that
+a poller picks up. Steps are safe to repeat, and failed work is undone in reverse. Temporal and
+Azure Durable Functions package this; here you build it in plain .NET. Exercises 1 to 3 are the
+state machine, 4 to 7 the durable workflow.
+
+**Interview version:** "Draw a state diagram for a traffic light."
+**Job version:** a batch that survives a reboot halfway through and picks up exactly where it
+stopped.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

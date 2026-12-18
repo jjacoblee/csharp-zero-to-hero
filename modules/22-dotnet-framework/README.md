@@ -7,6 +7,27 @@
 > what is different, and how the ideas from the other modules look in a Framework code base.
 > Every affected module also has a short box called "On .NET Framework" that points back here.
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The plant code is .NET Framework 4.8 in Visual Studio, and every tutorial, answer
+and library sample you find is written for .NET 10.
+
+**What goes wrong.** You copy a record, a switch expression or `builder.Services`, and it does not
+compile. Worse, you copy `.Result` from an old answer into an ASP.NET page, and the page hangs
+forever: the classic deadlock on Framework's request thread.
+
+**The solved pattern.** **Know the old spelling of each new idea, and the one rule that prevents the
+deadlock.** Every modern feature has a C# 7.3 equivalent. Library code uses `ConfigureAwait(false)`.
+Settings come from `ConfigurationManager`. Dependency injection works with a small composition root
+of your own. Exercise 1 writes a record by hand, 2 uses the older patterns, 3 reads Framework
+settings, 4 is the deadlock-free library call, and 5 is the composition root.
+
+**Interview version:** "What is new in the latest C# version?"
+**Job version:** ship correct code on the framework your plant actually runs, and know what changes
+when it moves.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

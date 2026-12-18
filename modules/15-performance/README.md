@@ -2,6 +2,27 @@
 
 **Level:** expert · **Time:** 3 hours · **Prerequisites:** 01–05
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The telemetry parser handles 10,000 messages a second from 60 machines and keeps
+one CPU core at 100%. The trend screen stutters every few seconds.
+
+**What goes wrong.** Each message is split into strings, substrings and arrays, creating megabytes
+of short-lived objects every second. The garbage collector pauses to clean them up, and the screen
+stutters with it. Or someone "optimizes" by guessing and makes it slower.
+
+**The solved pattern.** **Measure first, then stop allocating in the one hot path.** A benchmark
+(BenchmarkDotNet) shows time and memory per call. `Span<T>` reads a slice of a string or buffer
+without copying it, and small buffers come from the stack or a pool. This is how ASP.NET Core's own
+request parser is written. Use it in the code that runs 10,000 times a second, not everywhere. All
+five exercises do a common job (count, parse, format, clean, check) without creating garbage.
+
+**Interview version:** "What is the Big-O of this algorithm?"
+**Job version:** find the one method that allocates 400 MB a minute, fix it, and prove the fix with
+a benchmark.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

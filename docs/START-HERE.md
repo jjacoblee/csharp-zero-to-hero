@@ -138,6 +138,18 @@ store and forward, SignalR) and
 secrets, tracing and health checks on your own servers). Do them in order. They need modules 04, 06 and 22, and they run on .NET Framework as
 well as on modern .NET.
 
+**Does your code read from or write to machines (PLCs, drives, scales, ovens)?** Modules 30 to 35
+are about what changes when software touches a plant:
+[module 30](../modules/30-control-concurrency/README.md) (threads around devices and screens),
+[module 31](../modules/31-time-clocks-units/README.md) (shifts, daylight saving, clocks and
+engineering units), [module 32](../modules/32-fail-safe-design/README.md) (limits, two-step
+commands, read-back, watchdogs and audit trails),
+[module 33](../modules/33-versioning-rollout/README.md) (releasing while the plant keeps running),
+[module 34](../modules/34-legacy-code/README.md) (changing old code safely) and
+[module 35](../modules/35-production-debugging/README.md) (finding out why it broke). Each one
+starts from a real situation on the plant floor. They run on .NET Framework as well as on modern
+.NET; the prerequisites are listed at the top of each module.
+
 **Do you write SQL for production databases?** After [module 21](../modules/21-sql-server/README.md),
 the SQL Server track goes deeper:
 [module 36](../modules/36-advanced-tsql/README.md) (window functions, CTEs, set-based saves,

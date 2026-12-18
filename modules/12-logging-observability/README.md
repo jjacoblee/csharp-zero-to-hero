@@ -2,6 +2,28 @@
 
 **Level:** intermediate → advanced · **Time:** 2–3 hours · **Prerequisites:** 07, 08
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** "It stopped working sometime Tuesday." The log has 2 GB of `Processing...` lines
+and not one order number.
+
+**What goes wrong.** `Console.WriteLine` with no context. No metrics, so nobody saw the queue grow
+for six hours. No way to follow one order through the three services it passed. Finding the cause
+takes two days of reading text files.
+
+**The solved pattern.** **Logs with fields, numbers over time, and one id per journey.** Structured
+logs keep `OrderId` and `Line` as fields you can search. Metrics count rates and queue lengths so an
+alert fires before the line stops. Traces carry one id across services (OpenTelemetry, the standard
+most monitoring tools accept). Exercise 1 writes structured logs, 2 carries a correlation id, 3
+makes logging cheap, 4 records metrics, and 5 traces a request. Module 35 uses all of this when
+production breaks.
+
+**Interview version:** "How would you debug a slow API?"
+**Job version:** answer "what happened to order 4711 at 14:02?" with one search, not two days of
+reading.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

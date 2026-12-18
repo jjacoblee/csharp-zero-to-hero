@@ -2,6 +2,28 @@
 
 **Level:** advanced · **Time:** 2–3 hours · **Prerequisites:** 04, 07, 08
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The ERP integration works for a week. Then every call fails with "Only one usage
+of each socket address is normally permitted". A restart fixes it, for another week.
+
+**What goes wrong.** A `new HttpClient()` per call uses up the server's sockets. There is no
+timeout, so one hung ERP call holds a thread for 100 seconds. When the ERP is down, every caller
+keeps hammering it, which makes the outage longer.
+
+**The solved pattern.** **Reuse connections, limit every wait, and stop calling what is broken.**
+`IHttpClientFactory` manages the connections. A typed client keeps the ERP's details in one place. A
+handler adds the API key to every request. Every call has a timeout. A circuit breaker stops calling
+a dead server for a while and fails fast instead, as electrical breakers do. The .NET resilience
+libraries (Polly) package this. Exercise 1 is the typed client, 2 the handler, 3 the registration,
+and 4 builds the circuit breaker.
+
+**Interview version:** "Design a rate limiter."
+**Job version:** an ERP client that is still healthy after a month and does not make the ERP's bad
+day worse.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

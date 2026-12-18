@@ -98,6 +98,24 @@
   <Folder Name="/modules/29-windows-services-operations/">
     <Project Path="modules/29-windows-services-operations/M29.Operations.csproj" />
   </Folder>
+  <Folder Name="/modules/30-control-concurrency/">
+    <Project Path="modules/30-control-concurrency/M30.ControlThreads.csproj" />
+  </Folder>
+  <Folder Name="/modules/31-time-clocks-units/">
+    <Project Path="modules/31-time-clocks-units/M31.TimeAndUnits.csproj" />
+  </Folder>
+  <Folder Name="/modules/32-fail-safe-design/">
+    <Project Path="modules/32-fail-safe-design/M32.FailSafe.csproj" />
+  </Folder>
+  <Folder Name="/modules/33-versioning-rollout/">
+    <Project Path="modules/33-versioning-rollout/M33.RunningPlant.csproj" />
+  </Folder>
+  <Folder Name="/modules/34-legacy-code/">
+    <Project Path="modules/34-legacy-code/M34.LegacyCode.csproj" />
+  </Folder>
+  <Folder Name="/modules/35-production-debugging/">
+    <Project Path="modules/35-production-debugging/M35.ProductionDebugging.csproj" />
+  </Folder>
   <Folder Name="/modules/36-advanced-tsql/">
     <Project Path="modules/36-advanced-tsql/M36.AdvancedTsql.csproj" />
   </Folder>

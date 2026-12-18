@@ -2,6 +2,25 @@
 
 **Level:** intermediate → advanced · **Time:** 3–4 hours · **Prerequisites:** 03, 04, 07
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** The daily production report takes 40 seconds and times out at month end.
+
+**What goes wrong.** The code loads every order, then each order's lines one at a time: 3,001
+queries instead of one (the "N+1" problem). It tracks thousands of objects it never changes. And
+when two planners edit the same order, the second save silently overwrites the first.
+
+**The solved pattern.** **Ask the database for exactly what you need, and let it say no.** Select
+only the columns the report shows, turn off tracking for reads, change many rows with one `UPDATE`,
+read a page at a time, and add a concurrency token so the second planner's save fails loudly instead
+of winning silently. Exercise 1 maps the tables, 2 and 3 select only what is needed, 4 updates
+without loading, 5 catches the conflicting edit, and 6 pages.
+
+**Interview version:** "Explain database normalization."
+**Job version:** turn a 40-second report into 300 ms by reading the SQL your code actually sends.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 

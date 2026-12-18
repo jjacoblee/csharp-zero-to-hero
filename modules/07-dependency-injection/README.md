@@ -4,6 +4,28 @@
 DI (constructor injection, registrations, the three lifetimes) are explained from scratch in
 *In plain words* below.
 
+<!-- real-world:start -->
+## Real-world example
+
+**The situation.** You need to change how recipes are validated, but the logic does `new
+ModbusClient("10.1.4.20")` halfway down the method. The only way to test a change is at the machine,
+on a weekend, with the line stopped.
+
+**What goes wrong.** Code that creates its own dependencies cannot be tested without them, so nobody
+tests it and every change is a risk. When a container is added later, a long-lived service holds on
+to a short-lived database context and reads stale data for days.
+
+**The solved pattern.** **Ask for what you need; let one place decide what you get.** The class asks
+for an `IPlcClient` in its constructor. One composition root decides which implementation: the real
+one in the plant, a fake in tests. Lifetimes are chosen on purpose. Exercises 1 and 2 register
+several implementations, 3 adds caching without touching the class, 4 registers generic types, 5
+fixes the stale-data bug, and 6 swaps in a fake for a test.
+
+**Interview version:** "Name the SOLID principles."
+**Job version:** test the recipe rules on your laptop with a fake PLC, then connect the real one in
+a single line.
+<!-- real-world:end -->
+
 <!-- plain-words:start -->
 ## In plain words
 
